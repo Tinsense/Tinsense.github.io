@@ -1,0 +1,1722 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="用同步辐射光路、交互谱图与可调整的模型，理解 X 射线原子对分布函数与扩展 X 射线吸收精细结构。">
+<meta name="theme-color" content="#f4f7f7">
+<title>同步辐射课堂 · PDF 与 EXAFS</title>
+<style>:root{--bg:#f4f7f7;--ink:#112f36;--muted:#526871;--accent:#00796d;--deep:#00645c;--dim:#e6f5f1;--line:#dbe5e6;--pale:#f4f8f8;--amber:#b35319;--radius:20px;--shadow:0 3px 10px #234b5105,0 1px 2px #123d4805;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:94px;-webkit-text-size-adjust:100%}body{margin:0;font:16px/1.75 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}button,input,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}a{color:var(--deep);text-decoration:none}button{cursor:pointer;border:0;background:none;padding:0}button:disabled{cursor:default;opacity:.5}button,a,summary{transition:background .18s,color .18s,border-color .18s,opacity .18s}button:active{opacity:.72}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #009e90;outline-offset:3px}::selection{background:#b2ebdd;color:#073734}svg{display:block}h1,h2,h3,h4,p,figure,dl,dd{margin:0}h1,h2,h3,h4{line-height:1.42}h1{font-size:clamp(1.8rem,2.6vw,2.25rem);letter-spacing:-.035em;font-weight:700}h1 b{letter-spacing:-.02em;color:var(--accent)}h1 .vr{margin:0 .46em;display:inline-block;width:2px;height:.82em;vertical-align:-.01em;background:#b7c9ca}h2{font-size:1.38rem;letter-spacing:-.02em}h3{font-size:1.125rem}p{color:var(--muted)}strong{color:var(--ink)}sub,sup{line-height:0}small,.small{font-size:.875rem;color:var(--muted)}.skip{position:absolute;top:-90px;left:10px;padding:12px;background:white;z-index:100}.skip:focus{top:8px}
+.wrap{width:min(1320px,91.5%);margin:auto}.topbar{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.headin,.brand,.tools,nav,.row,.choice,.topic,.btn,.legend,.segment,.tag,.chap,.storyFoot,.playbar,.tip,.readout,.inline{display:flex;align-items:center}.headin{height:72px;justify-content:space-between;gap:24px}.brand{color:#102e35;white-space:nowrap;gap:10px;font-size:1.265rem;font-weight:700;letter-spacing:-.03em}.brand svg{width:40px;height:40px;color:var(--accent)}.ic{flex:none;display:inline-block;width:1.2em;height:1.2em;vertical-align:-.2em;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}nav{gap:clamp(18px,3vw,54px);height:100%}nav a{position:relative;height:100%;display:flex;align-items:center;justify-content:center;gap:8px;color:#485d65;font-size:1rem;font-weight:500;white-space:nowrap}nav a[aria-current=page],nav a:hover{color:var(--accent)}nav a[aria-current]{font-weight:700}nav a[aria-current]:after{content:"";position:absolute;bottom:-1px;height:3px;left:0;right:0;border-radius:3px 3px 0 0;background:var(--accent)}.tools{gap:10px}.tools button,.tool{min-height:44px;min-width:44px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:.94rem;color:#314c54}.tools button:hover,.tool:hover{background:var(--pale);color:var(--accent)}#library{padding:0 12px}#fullscreen{position:relative}#fullscreen:before{content:'';position:absolute;width:1px;height:19px;background:var(--line);left:-4px}#lesson{outline:none;padding-bottom:48px}.topic{justify-content:space-between;gap:25px;margin:34px 0 26px}.topic p{margin-top:8px;font-size:1.015rem}.choice{background:#e5edee;padding:5px;border:1px solid #dae5e6;border-radius:15px;gap:3px;flex:none}.choice a{display:flex;align-items:center;justify-content:center;gap:9px;height:46px;min-width:130px;padding:0 22px;font-size:1.065rem;font-weight:700;color:#4f666e;border-radius:11px}.choice a[aria-current]{background:var(--accent);color:white;box-shadow:0 2px 5px #03564c22}.choice a:not([aria-current]):hover{background:#f1f7f7}.choice .ic{width:23px;height:23px}
+.intro{display:grid;grid-template-columns:minmax(0,2.27fr) minmax(338px,1fr);gap:20px;align-items:stretch}.card{min-width:0;background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.pad{padding:26px 29px}.stage{min-width:0;position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;isolation:isolate;border-radius:var(--radius);color:#f2fcff;background:radial-gradient(ellipse at 83% 53%,#104465 0,transparent 50%),radial-gradient(ellipse at 22% 65%,#0c394c 0,transparent 46%),linear-gradient(115deg,#081b2b,#0b2236 72%,#081c2b);box-shadow:0 4px 12px #173a460d}.stage:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#bddce8 1px,transparent 1.2px) 0 0/22px 22px;opacity:.07;mask-image:linear-gradient(black,transparent)}.stageHead,.row,.storyFoot{justify-content:space-between;gap:12px}.stageHead{display:flex;align-items:center;padding:21px 25px 0;font-size:.86rem;color:#c3d9e5}.tag{gap:8px;font-weight:600;font-size:.9rem;color:#e0f8fb}.led{background:#54e7cc;width:7px;height:7px;border-radius:50%;box-shadow:0 0 10px #49efc677}.stageHead .small{font-size:.81rem;color:#c0d4df}.diagram{position:relative;display:grid;align-items:center;flex:1;padding:2px 1.5%;min-height:0}.beam{width:100%;max-height:100%;overflow:visible}.call{cursor:pointer}.call text{fill:white;font-size:20px;font-weight:600;paint-order:stroke;stroke:#0c283b;stroke-width:4}.call .sub{font-size:16px;font-weight:400;fill:#c0d9e6}.call .spot{fill:#b3e2f3}.stage[data-current="0"] .c0 text:first-of-type,.stage[data-current="1"] .c1 text:first-of-type,.stage[data-current="2"] .c2 text:first-of-type,.stage[data-current="3"] .c3 text:first-of-type,.call:hover text:first-of-type{fill:#ffcc77}.stage[data-current="0"] .c0 .spot,.stage[data-current="1"] .c1 .spot,.stage[data-current="2"] .c2 .spot,.stage[data-current="3"] .c3 .spot{fill:#ffc968;r:5px}
+@keyframes beamgo{to{stroke-dashoffset:-152}}@keyframes beamrot{to{stroke-dashoffset:228}}@keyframes shimmer{from{opacity:.62}to{opacity:1}}.orbitRun{animation:beamrot 1.4s linear infinite}.rayFlow{animation:beamgo .95s linear infinite}.spark,.scat{animation:shimmer 1.3s ease-in-out infinite alternate}.stage:not(.running) .beam *{animation-play-state:paused}.playbar{flex:none;gap:13px;padding:11px 20px 15px;background:linear-gradient(transparent,#02111c50);position:relative}.playbar button{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;color:white;font-size:1.08rem}.playbar button:hover{background:#ffffff22}.playbar #play{background:#e6fffa;color:#073e3f;font-size:1.18rem}.playbar #play:hover{background:white}.time{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.87rem;color:#dbe9ed}#rate{font-size:.95rem;font-weight:600}.playbar #replay{margin-left:-8px}.story{display:flex;flex-direction:column;padding:20px 24px 16px}.story .row{padding-bottom:14px;border-bottom:1px solid var(--line)}.row h2,.inline{gap:8px}.story h2{font-size:1.14rem}.row h2 .ic,.tip .ic,.tool .ic,.inline .ic{color:var(--accent)}.count{color:#5f727b;font-size:.91rem}.count b{color:var(--accent);font-size:1rem}.timeline{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:9px 0 14px}.beat{position:relative}.beat:before{content:"";position:absolute;left:14px;top:31px;bottom:-27px;border-left:1.5px dashed #c1d2d3}.beat:last-child:before{display:none}.beat button{width:100%;min-height:48px;display:flex;align-items:center;gap:14px;text-align:left;font-size:1.035rem;font-weight:600;color:#455f66}.beat button:hover,.beat.active button{color:var(--accent)}.num{position:relative;display:inline-grid;width:29px;height:29px;place-items:center;flex:none;background:#eef3f3;color:#597178;border-radius:50%;font-size:.875rem;font-weight:600}.beat.active .num{background:var(--accent);color:white;box-shadow:0 0 0 4px #e5f5f1}.beat p{display:none;font-size:.925rem;margin:1px 0 10px 43px;line-height:1.8}.beat.active p{display:block}.storyFoot{border-top:1px solid var(--line);padding-top:14px;margin-top:auto}.btn{min-height:44px;padding:8px 17px;gap:8px;border:1px solid #cbdadd;border-radius:10px;font-weight:600;font-size:.94rem;justify-content:center;line-height:1.5;white-space:nowrap;color:#385961;background:white}.btn:not(:disabled):hover{color:var(--deep);border-color:#50958f;background:#f0f8f6}.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}.btn.primary:hover{background:var(--deep);color:white}.btn .ic{width:18px;height:18px}
+.chap{gap:11px;margin:34px 0 17px}.chap:before{content:"";height:22px;width:5px;background:var(--accent);border-radius:4px}.chap .small{margin-left:auto;font-weight:400;letter-spacing:0}.inline{flex-wrap:wrap}.group{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.experiment{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(306px,1fr);align-items:start;gap:20px}.experiment>*{min-width:0}.experiment .panel{padding:23px 25px}.panel>.row:first-child{margin-bottom:16px}.panel>.row h3,.charthead{font-size:1.09rem}.legend{gap:12px;flex-wrap:wrap;font-size:.83rem;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:18px;border-top:2.5px solid;border-radius:1px}.legend .dashed{border-top-style:dashed}.legend .dots{width:9px;height:9px;border:1.8px solid;border-radius:50%}.plot{width:100%;min-width:0;position:relative}.plot svg{width:100%;overflow:visible}.plot text{font-size:12.5px;fill:#47616a;font-family:inherit}.plot .axis{font-size:13.2px;font-weight:500;fill:#2f505a}.charthead{margin-bottom:10px}.legend+.plot{margin-top:9px}.rule{height:1px;background:var(--line);margin:18px 0}.controls{display:grid;gap:12px}.ctrl{display:block;min-width:0}.ctrl .row{font-size:.94rem;font-weight:600;gap:6px}.ctrl output,.highlight{color:var(--accent);font-weight:700}.ctrl output{font-size:1rem;white-space:nowrap}.ctrl small{display:block;line-height:1.55;margin-top:-4px}.ctrl input,.playbar input{display:block;width:100%;min-width:0;margin:0;height:42px;cursor:pointer;accent-color:var(--accent);appearance:none;background:transparent;--track:#dce8e9;--fill:var(--accent)}.playbar input{--fill:#6de7cf;--track:#ffffff40}.ctrl input::-webkit-slider-runnable-track,.playbar input::-webkit-slider-runnable-track{height:5px;background:linear-gradient(to right,var(--fill) var(--pos),var(--track) var(--pos));border-radius:3px}.ctrl input::-webkit-slider-thumb,.playbar input::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:white;border:3px solid var(--fill);box-shadow:0 1px 5px #123d4836;margin-top:-6.5px}.playbar input::-webkit-slider-thumb{border:0;height:13px;width:13px;margin-top:-4px;background:#bffff2}.ctrl input::-moz-range-track,.playbar input::-moz-range-track{height:5px;background:var(--track);border-radius:4px}.ctrl input::-moz-range-progress,.playbar input::-moz-range-progress{background:var(--fill);height:5px}
+.segment{background:var(--pale);border:1px solid var(--line);padding:3px;border-radius:11px;gap:3px;flex-wrap:wrap}.segment button{flex:1;min-height:42px;border-radius:8px;font-size:.9rem;color:#425d64;white-space:nowrap;padding:5px 13px}.segment button[aria-pressed=true]{color:var(--deep);background:white;font-weight:700;box-shadow:0 1px 5px #112f3621}.segment button:hover{color:var(--deep);background:#e8f4f2}.readout{gap:10px;align-items:stretch;margin:12px 0;flex-wrap:wrap}.stat{flex:1;background:var(--pale);border-radius:12px;padding:12px 15px;min-width:110px}.stat span{display:block;font-size:.84rem;color:#4f6971}.stat b{display:block;font-size:1.3rem;color:var(--ink);font-weight:650}.stat.em{background:var(--dim)}.stat.em b{color:var(--deep)}.tip{align-items:flex-start;border-radius:12px;color:#335b59;background:#edf7f4;gap:10px;padding:15px 17px;font-size:.93rem;line-height:1.75;margin-top:16px}.tip .ic{margin-top:4px}.tip.warn{background:#fff5e8;color:#814611}.tip.warn .ic{color:#ac5216}.tip.warn strong{color:#713b11}.formula{border-radius:10px;background:#f2f7f7;color:#164e50;line-height:1.9;padding:14px 18px;text-align:center;margin:14px 0;font:1.17rem/1.9 'Cambria Math',Cambria,'Times New Roman',serif;overflow-wrap:anywhere}.formula sub,.formula sup{font-size:.74em}.formula .stack{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.42;max-width:100%}.stack span:first-child{border-bottom:1px solid currentColor}.prose p+p,.prose h3+p,.prose p+h3,.prose ul,.prose .row+p{margin-top:10px}.prose li+li{margin-top:9px}.prose li{color:var(--muted)}.prose ul,.prose ol{padding-left:1.3em;margin-bottom:0}.prose li::marker{color:var(--accent);font-weight:bold}.prose details{border-top:1px solid var(--line);margin-top:17px;padding-top:10px}.prose summary,summary{font-weight:600;cursor:pointer;padding:10px 0;min-height:44px;color:var(--deep)}.prose .details-title{font-size:1.09rem}.link{color:var(--accent);font-weight:600;text-decoration:underline;text-decoration-color:#9bbdb9;text-underline-offset:4px}.note{font-size:.9rem;color:var(--muted);line-height:1.74}.bottom{margin-top:32px;padding-top:22px;border-top:1px solid #d6e2e2;flex-wrap:wrap}.bottom .inline{gap:14px}.bottom .note{max-width:580px}.footlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--deep);font-weight:600}
+dialog{width:min(650px,92vw);max-height:86dvh;overflow:auto;border:0;border-radius:20px;background:white;box-shadow:0 22px 120px #021c2c42;color:var(--ink);padding:0}dialog::backdrop{background:#051d2a88;backdrop-filter:blur(4px)}.modalTop{background:white;position:sticky;top:0;padding:19px 26px 13px;border-bottom:1px solid var(--line)}.refbody{padding:20px 26px 26px}.refs a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.94rem}.refs a:hover{color:#07483e;text-decoration:underline}.refs a b{font-weight:600}.refs a small{display:block;margin-top:4px}.refs h3{margin-top:22px}.fitActions{display:flex;gap:10px;margin:16px 0 0}.fitActions .primary{flex:1}.fitActions .btn{padding-inline:12px}.fitScore{font-size:1.6rem;font-weight:700;color:var(--accent)}.chartlegend{flex-wrap:wrap;margin-bottom:8px}.workflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.workflow article{position:relative;padding:20px 19px}.workflow h3{margin:10px 0 8px}.workflow p{font-size:.94rem}.eyebrow{font-size:.8rem;letter-spacing:.09em;color:var(--accent);font-weight:700}.matrix{overflow:hidden}.matrix>div{display:grid;grid-template-columns:1fr 2.4fr 2.4fr;border-bottom:1px solid var(--line)}.matrix>div:last-child{border:0}.matrix>div>*{padding:16px 20px}.matrix>div:first-child{background:#e6f4f1;color:var(--deep);font-size:1.08rem}.matrix>div>p{font-size:.96rem}.question{padding:20px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0;padding-bottom:0}.options{display:flex;gap:12px;flex-wrap:wrap;margin-top:15px}.options button{white-space:normal;text-align:left;font-weight:500}.options button[aria-pressed=true]{background:#fef1df;color:#93480c;border-color:#da8f50}.options .correct[aria-pressed=true]{background:var(--dim);color:var(--deep);border-color:var(--accent)}.stage:fullscreen .diagram{max-height:calc(100dvh - 135px)}.stage:fullscreen .beam{width:100%;height:100%}.stage:fullscreen{border-radius:0}.stage:fullscreen .stageHead{font-size:1rem}
+@media(max-width:1140px){.wrap{width:94%}.intro{grid-template-columns:minmax(0,1.93fr) minmax(313px,1fr);gap:15px}.story{padding:18px}.story .row{padding-bottom:9px}.timeline{padding:7px 0 10px}.beat p{font-size:.91rem}.tools{gap:3px}.tools #library{padding:0 6px}.headin{gap:14px}nav{gap:20px}nav a{font-size:.96rem}.pad,.experiment .panel{padding:21px}.workflow{grid-template-columns:repeat(2,minmax(0,1fr))}.btn{padding-inline:13px}.playbar{gap:10px;padding:10px 15px}.choice a{min-width:112px;padding:0 17px}.topic{gap:16px}.topic p{font-size:.96rem}}
+@media(max-width:940px){nav .ic{display:none}.brand{font-size:1.13rem;gap:6px}.brand svg{width:34px}.tools #library span{display:none}.intro,.experiment{grid-template-columns:1fr}.story{padding:20px}.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:relative;align-items:start;padding:10px 0 0}.beat{position:static}.beat:before{display:none}.beat button{font-size:.92rem;gap:7px}.beat.active p{display:none}.storyFoot{padding-top:11px}.story #narrowText{display:block;margin:8px 0 15px;font-size:.96rem}.choice a{min-width:98px;padding:0 12px}.topic{margin:24px 0 21px}.triple{grid-template-columns:1fr}.experiment{gap:16px}.topic p{max-width:55ch}.group{gap:14px}.row.wrapRow{flex-wrap:wrap}.bottom{align-items:start}.topic h1{font-size:1.7rem}}
+@media(min-width:941px){#narrowText{display:none}}
+@media(max-width:740px){.wrap{width:calc(100% - 32px)}.headin{display:grid;grid-template-columns:1fr auto;grid-template-rows:56px 46px;height:auto;gap:0}.tools{grid-column:2;grid-row:1}.tools #library span{display:inline}.tools #library{padding-right:12px}nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:8px}nav a{font-size:.925rem;min-width:0;flex:1}html{scroll-padding-top:120px}.topic{flex-direction:column-reverse;gap:17px;align-items:stretch;margin:17px 0 18px}.topic h1{font-size:clamp(1.29rem,5.45vw,1.7rem);line-height:1.5}.topic p{font-size:.94rem;margin-top:6px}.choice{align-self:stretch;gap:3px;padding:3px;border-radius:12px}.choice a{flex:1;font-size:1rem;height:44px;border-radius:9px}.choice .ic{width:21px}.stage,.card{border-radius:15px}.stageHead{padding:15px 16px 5px}.stageHead .tag{font-size:.84rem}.stageHead .small{font-size:.75rem}.playbar{padding:5px 10px 9px;gap:6px}.playbar button{font-size:1rem}.playbar #play{transform:scale(.88)}.playbar #replay{display:none}.time{font-size:.78rem}.timeline{display:flex;gap:0}.beat{position:relative}.beat:before{display:block}.beat button{font-size:1rem;gap:12px}.beat.active p{display:block;font-size:.94rem;margin-left:41px}.story #narrowText{display:none}.story{padding:18px}.story h2{font-size:1.07rem}.intro{gap:13px}.chap{margin:25px 0 13px;font-size:1.16rem;gap:8px}.chap .small{display:none}.pad,.experiment .panel,.workflow article{padding:17px}.group,.workflow{grid-template-columns:minmax(0,1fr)}.group,.triple{gap:14px}.tag{gap:7px}.formula{font-size:1.05rem;padding:13px 10px}.prose,.ctrl .row,p,.note{font-size:.955rem}.stat{padding:10px 11px}.stat b{font-size:1.1rem}.tip{padding:13px 12px;font-size:.91rem}.btn{font-size:.915rem}.row.chartlegend{align-items:flex-start;flex-direction:column;gap:6px}.legend{gap:10px}.matrix>div{grid-template-columns:1fr 1fr}.matrix>div>*{padding:9px 12px}.matrix>div>:first-child{grid-column:1/-1;padding-bottom:0}.matrix>div:first-child>:first-child{display:none}.matrix>div>p{font-size:.9rem}.matrix>div>p:last-child{border-left:1px solid var(--line)}.options{gap:9px}.options button{width:100%;justify-content:flex-start}.refbody,.modalTop{padding:15px 18px}.fitActions .btn{padding-inline:10px}.beat .num{font-size:.85rem}.stage:not(:fullscreen) .call text{font-size:26px}.stage:not(:fullscreen) .call .sub{display:none}.stage:not(:fullscreen) .diagram{padding:6px 1.5% 9px}.stage:not(:fullscreen) .beam{overflow:visible}.bottom .inline{gap:10px}.workflow h3{margin:4px 0}.workflow .eyebrow{font-size:.84rem}.segment button{padding:5px 9px}.row{gap:9px}.chapter-note{display:none}.experiment .panel>.row:first-child{flex-wrap:wrap}.brand{font-size:1.04rem}}
+@media(max-width:382px){.tools #library span{display:none}.wrap{width:calc(100% - 24px)}nav{gap:4px}nav a{font-size:.86rem}.playbar{gap:3px}.story,.pad,.experiment .panel{padding:14px}.btn{padding-inline:10px}.segment button{font-size:.85rem}}
+@media(max-height:540px) and (orientation:landscape){.topbar{position:static}.stage:fullscreen .stageHead{display:none}.stage:fullscreen .diagram{max-height:calc(100dvh - 70px)}.headin{height:54px;display:flex}.headin nav{gap:14px}.headin nav .ic,.tools #library span{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.ring-demo{display:grid;grid-template-columns:minmax(138px,29%) minmax(0,1fr);align-items:center;gap:14px;margin:10px 0 18px}.ring-demo #ring{min-width:0;cursor:crosshair}.ring-demo #ring svg{display:block;max-width:225px;width:100%;margin:auto;border-radius:12px}.stage-large{position:fixed;inset:0;z-index:80;border-radius:0}.stage-large .diagram{max-height:calc(100dvh - 128px)}.stage-large .beam{height:100%}.stage:fullscreen .stageHead .small{color:#ffdfa6;font-size:1rem}.tools button[hidden]{display:none}#instrument{scroll-margin-top:18px}.beat button,.beat p{position:relative}.stage .beam .call path{stroke-width:1.35}.beat.active p{min-height:7.2em}.chartlegend{min-width:0}.panel>.row button.tool{padding:0 4px}.ctrl .row{display:flex}.charthead{line-height:1.55}.experiment h3{font-weight:650}
+@media(max-width:740px){.ring-demo{grid-template-columns:100%;gap:10px}.ring-demo #ring svg{max-width:190px}.stage:not(:fullscreen) .beam .call path{stroke-width:2}.beat.active p{min-height:0}.topic h1{overflow-wrap:break-word}.choice a{min-width:0}.stage:fullscreen .stageHead .small{font-size:.8rem}.stage .time{white-space:nowrap}}
+@media(max-width:480px){.choice a{font-size:.98rem}.topic h1 .vr{margin-inline:.3em}.topic h1{font-size:clamp(1.12rem,5.25vw,1.55rem)}.intro .tools{gap:0}.segment{max-width:100%}.segment button{white-space:normal}.beat.active p{margin-bottom:9px}.playbar #big{width:40px}}
+.subtitles{display:none}.stage:fullscreen .subtitles,.stage-large .subtitles{display:block;font-size:clamp(1rem,1.45vw,1.4rem);align-self:center;max-width:92%;line-height:1.65;text-align:center;padding:8px 26px 0;color:#eafdff}.stage:is(:fullscreen,.stage-large) .diagram{max-height:calc(100dvh - 223px);min-height:0;overflow:hidden;grid-template-rows:minmax(0,1fr)}.stage:is(:fullscreen,.stage-large) .beam{width:100%;height:100%;max-width:100%}.stage:fullscreen .stageHead{padding:14px 24px 0}.stage.readoutDemo .monoLabel,.stage.detail .downstream,.stage.detail .downstreamLabel{display:none}
+.stepsEq{display:flex;gap:6px 36px;flex-wrap:wrap;justify-content:center}.stepsEq>span{white-space:nowrap}.stage .beam .inset{pointer-events:none}.stageHead .tag{line-height:1.35}.stage .beam text{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif}.stage.running .led{background:#7bffee}.note a:hover{text-decoration:underline}
+@media(max-width:740px){.stage:not(:fullscreen) .call text{font-size:29px}.stage:is(:fullscreen,.stage-large) .subtitles{font-size:.96rem;padding:0 6px}.stage:is(:fullscreen,.stage-large) .diagram{padding:0}}
+@media(max-width:600px){.stage.detail .beam>:not(defs):not(.inset){visibility:hidden}.stage .diagram{overflow:hidden}.stage:not(:fullscreen):not(.stage-large) .diagram{aspect-ratio:1.55;grid-template-rows:minmax(0,1fr)}.stage:not(:fullscreen):not(.stage-large) .diagram .beam{height:100%;width:100%}.stage .call text{font-size:29px}.stage .call .sub{display:none}.stage .inset text{font-size:23px}}
+@media(max-height:540px) and (orientation:landscape){.stage:is(:fullscreen,.stage-large) .diagram{max-height:calc(100dvh - 117px)}.stage:is(:fullscreen,.stage-large) .subtitles{font-size:.85rem;line-height:1.4;padding:0 3px}.stage:is(:fullscreen,.stage-large) .playbar{padding-block:4px}}
+@media(max-width:1180px) and (min-width:941px){.stage .call text{font-size:22px}.stage .call .sub{font-size:18px}}
+
+#fitProgress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}#fitProgress button{padding:5px 1px;font-size:.87rem}#fitProgress button b{font-size:.79rem}#fitProgress button[aria-pressed=true]{background:#00796d;color:white}.stage .beam .call text{user-select:none}@media(max-width:370px){#fitProgress{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#lesson">跳到课程内容</a>
+<header class="topbar"><div class="wrap headin">
+<a class="brand" href="#pdf-measure" aria-label="同步辐射课堂首页"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.45" transform="rotate(-32 22 22)"><ellipse rx="20" ry="10.6" cx="22" cy="22"/><ellipse rx="20" ry="10.6" cx="22" cy="22" transform="rotate(65 22 22)"/></g><circle cx="22" cy="22" r="4" fill="currentColor"/><circle cx="36" cy="8.5" r="4.3" fill="#ee9241" stroke="white" stroke-width="1.3"/></svg>同步辐射课堂</a>
+<nav aria-label="课程章节" id="nav"></nav>
+<div class="tools"><button id="library"></button><button id="fullscreen" aria-label="进入全屏" title="进入全屏"></button></div>
+</div></header>
+<main class="wrap" id="lesson" tabindex="-1"></main>
+<dialog id="sources" aria-labelledby="refTitle"></dialog>
+<noscript>请使用允许 JavaScript 的浏览器打开本地网页。</noscript>
+<script>/* Finite-Q sine transform and a small least-squares exercise for teaching.
+   The six illustrative pair groups are NOT a crystallographic refinement.
+   Transform convention: https://journals.iucr.org/s/issues/2018/06/00/il5011/
+   Lorch window: https://journals.iucr.org/j/issues/2025/04/00/yr5150/index.html */
+(() => {
+  "use strict";
+  const shells = Object.freeze([
+    {label:"Mn–O",  r:1.93, sigma:0.050, weight:1.93},
+    {label:"Mn–O",  r:2.15, sigma:0.050, weight:1.50},
+    {label:"O–O",   r:2.74, sigma:0.065, weight:1.10},
+    {label:"Mn–Mn", r:2.91, sigma:0.056, weight:2.50},
+    {label:"Mn–O",  r:3.48, sigma:0.080, weight:1.70},
+    {label:"Mn–Mn", r:4.95, sigma:0.086, weight:3.30}
+  ].map(Object.freeze));
+  const start = Object.freeze({r:2.02, sigma:0.085, scale:0.80});
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const QMIN = 0.5, DQ = 0.05, QFIT = 26;
+  const qs = Float64Array.from({length:631}, (_,i) => (i + 10) / 20); // 0.5–32 Å⁻¹
+  const rs = Float64Array.from({length:601}, (_,i) => i / 100);        // 0–6 Å
+  const kernel = Array.from(rs, r => qs.map(q => Math.sin(r*q)));
+
+  // Approximate X-ray weights by constants. A Gaussian spread in distance
+  // damps each sine in Q. No continuum, instrument model or actual f_i(Q).
+  function term(q, r, sigma, weight) {
+    return weight / r * Math.sin(q*r) * Math.exp(-0.5 * (q*sigma)**2);
+  }
+  const fixed = q => shells.slice(2).reduce(
+    (sum,s) => sum + term(q, s.r, s.sigma, s.weight), 0);
+  const fixedPart = qs.map(fixed);
+  function spectrum(r, sigma, n = qs.length) {
+    return qs.subarray(0,n).map((q,i) => fixedPart[i]
+      + term(q,r,sigma,shells[0].weight) + term(q,r+0.22,sigma,shells[1].weight));
+  }
+  const raw = spectrum(shells[0].r, shells[0].sigma);
+  const points = (xs, ys) => Array.from(ys, (y,i) => [xs[i], y]);
+
+  // Trapezoidal integration, constant mesh plus optional fractional endpoint.
+  // Keep F(Q) itself unchanged when forming the windowed integrand.
+  function integrate(f, first, last, extra = 0, fEnd = 0) {
+    const result = new Float64Array(last-first+1);
+    const n = f.length-1;
+    for (let i=first; i<=last; ++i) {
+      const row = kernel[i];
+      let sum = 0.5 * (f[0]*row[0] + f[n]*row[n]);
+      for (let j=1; j<n; ++j) sum += f[j]*row[j];
+      let area = DQ*sum;
+      if (extra > 0) area += 0.5*extra*(f[n]*row[n] + fEnd*Math.sin((qs[n]+extra)*rs[i]));
+      result[i-first] = 2/Math.PI * area;
+    }
+    return result;
+  }
+
+  function transform({qmax=24, lorch=false}={}) {
+    qmax = clamp(Number(qmax),8,32);
+    const n = Math.floor((qmax-QMIN)/DQ+1e-10);
+    const extra = Math.max(0, qmax - qs[n]);
+    const cutF = raw.slice(0,n+1);
+    if (lorch) {
+      for (let i=0; i<=n; ++i) {
+        const x = Math.PI*qs[i]/qmax;
+        cutF[i] *= Math.sin(x)/x;
+      }
+    }
+    const cut = points(qs,cutF);
+    let fEnd = 0;
+    if (extra>0) {
+      if (!lorch) fEnd = shells.reduce((sum,s) => sum + term(qmax,s.r,s.sigma,s.weight),0);
+      cut.push([qmax,fEnd]);
+    }
+    const G = points(rs,integrate(cutF,0,600,extra,fEnd));
+    return {F:points(qs,raw), cut, G, deltaR:Math.PI/qmax, qmax, lorch};
+  }
+
+  // Generate reproducible, slightly noisier high-Q observations. Transform
+  // the noisy spectrum so that nearby G(r) samples have correlated errors.
+  const fitN = Math.round((QFIT-QMIN)/DQ)+1;
+  const fitR = rs.subarray(140,421);
+  function makeData() {
+    let seed = 271828;
+    function uniform() {
+      seed = (Math.imul(seed,1664525)+1013904223) >>> 0;
+      return (seed+0.5)/4294967296;
+    }
+    const noisy = raw.slice(0,fitN).map((f,i) => {
+      const z = Math.sqrt(-2*Math.log(uniform()))*Math.cos(2*Math.PI*uniform());
+      return 1.05*f + (0.025 + 0.006*qs[i])*z;
+    });
+    return integrate(noisy,140,420);
+  }
+  const data = makeData();
+  const dot = (a,b) => {
+    let sum = 0;
+    for (let i=0; i<a.length; ++i) sum += a[i]*b[i];
+    return sum;
+  };
+  const norm = dot(data,data);
+  const curve = (r,sigma) => integrate(spectrum(r,sigma,fitN),140,420);
+  function fitting(params={}) {
+    const {r,sigma,scale} = {...start,...params};
+    const model = curve(r,sigma).map(v => v*scale);
+    const residual = data.map((y,i) => y-model[i]);
+    return {data:points(fitR,data), model:points(fitR,model), residual:points(fitR,residual),
+      rw:Math.sqrt(dot(residual,residual)/norm), params:{r,sigma,scale}};
+  }
+
+  // Bounded coarse-to-fine grid in r and σ. For each pair, the optimal
+  // scale is the orthogonal projection, rounded to the slider's 0.01 step.
+  function solve(initial=start,trace) {
+    let best = {...initial,error:fitting(initial).rw**2*norm};
+    function record() {
+      if (Array.isArray(trace)) {
+        const {r,sigma,scale,error}=best;
+        trace.push({r,sigma,scale,rw:Math.sqrt(Math.max(0,error/norm))});
+      }
+    }
+    record();
+    function tryPair(milliR,milliS) {
+      const r = clamp(milliR,1800,2080)/1000;
+      const sigma = clamp(milliS,25,110)/1000;
+      const u = curve(r,sigma);
+      const uu = dot(u,u), uy = dot(u,data);
+      const scale = clamp(Math.round(100*uy/uu),60,140)/100;
+      const error = norm - 2*scale*uy + scale*scale*uu;
+      if (error<best.error) best = {r,sigma,scale,error};
+    }
+    for (let r=1800; r<=2080; r+=20) {
+      for (const s of [25,45,65,85,105,110]) tryPair(r,s);
+    }
+    record();
+    for (const step of [10,5,2,1]) {
+      const centerR = Math.round(1000*best.r);
+      const centerS = Math.round(1000*best.sigma);
+      for (let i=-2; i<=2; ++i) {
+        for (let j=-2; j<=2; ++j) tryPair(centerR+i*step,centerS+j*step);
+      }
+      record();
+    }
+    const {r,sigma,scale} = best;
+    return {r,sigma,scale};
+  }
+  window.PDFLab = Object.freeze({shells,start,transform,fitting,solve});
+})();
+
+;
+/* 单壳层 Mn–O 教学模型。信号、散射函数、相移和噪声均为合成示例，
+   不含实测谱或 FEFF 结果。能量用 eV，距离用 Å，波数用 Å⁻¹。 */
+(() => {
+  'use strict';
+  const edge = 6539, c = 3.809982, kmin = 3, dk = 0.05;
+  const defaults = {N:6, R:1.95, sigma2:0.005, E0:0, S02:0.85, weight:2, kmax:12};
+  const start = {...defaults, N:4.4, R:2.03, sigma2:0.009, E0:-2};
+  const truth = {...defaults, E0:2.5};
+  const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+  const k = (E, delta = 0) => Math.sqrt(Math.max(0, (E-edge-delta)/c));
+  const energy = (q, delta = 0) => edge+(+delta)+c*q*q;
+  const phase = q => 0.75-0.70*q+0.18*Math.sin(0.45*q);
+  function params(values, base = defaults) {
+    const out = {...base};
+    for (const key of Object.keys(base)) {
+      if (values && Number.isFinite(+values[key])) out[key] = +values[key];
+    }
+    out.kmax = Math.round(20*clamp(out.kmax, 7, 15))/20;
+    return out;
+  }
+
+  // q 为修正后的光电子波数。低能端用平滑过渡代替外推发散的 1/q。
+  function shell(q, p) {
+    if (q <= 1.4) return 0;
+    const t = Math.min(1, (q-1.4)/1.05);
+    const f = 0.65*Math.exp(-0.055*q), lambda = 6+0.70*q;
+    const amplitude = p.N*p.S02*f/(q*p.R*p.R) *
+      Math.exp(-2*p.R/lambda-2*q*q*p.sigma2);
+    return t*t*(3-2*t)*amplitude*Math.sin(2*q*p.R+phase(q));
+  }
+  // 横轴是以 6539 eV 为参照的名义 k，移动模型能量零点而不移动实验横轴。
+  function signal(x, p) {
+    return shell(Math.sqrt(Math.max(0, x*x-p.E0/c)), p);
+  }
+  function absorption(E, p) {
+    const d = E-edge-p.E0;
+    const step = 1/(1+Math.exp(-d/1.26));
+    const background = 0.20*Math.exp(-0.00042*d)+step*Math.exp(-0.00030*d);
+    // 吸收台阶归一为 1。边前、近边结构仅示意，离开近边后 μ−μ₀ 与 χ 一致。
+    const pre = Math.exp(-0.5*((d+5.8)/0.95)**2);
+    const white = Math.exp(-0.5*((d-5.6)/2.8)**2);
+    const near = Math.exp(-0.5*((d-12.5)/3.2)**2);
+    const t = clamp((24-d)/5, 0, 1);
+    const mu = background + t*t*(3-2*t)*(0.056*pre + 0.31*white - 0.047*near)
+               + shell(k(E,p.E0),p);
+    return {mu,background};
+  }
+
+  // 直接计算 ∫ k^w χ(k) Ω(k) exp(−2ikr) dk / √π。
+  // 余弦窗在区间内部两端各 1 Å⁻¹ 处渐变，图中峰位未经相移校正。
+  function transform(weighted) {
+    const last = weighted[weighted.length-1][0];
+    const values = weighted.map(([x,y]) => {
+      const h = Math.min(1,x-kmin,last-x);
+      return y*0.5*(1-Math.cos(Math.PI*h))*dk/Math.sqrt(Math.PI);
+    });
+    const mag = [], re = [], im = [];
+    let peak = 0, top = -1;
+    for (let i=0; i<=500; i++) {
+      const r = i/100, a = 2*r*dk, ca = Math.cos(a), sa = Math.sin(a);
+      let co = Math.cos(2*r*kmin), si = Math.sin(2*r*kmin), u = 0, v = 0;
+      for (let j=0; j<values.length; j++) {
+        u += values[j]*co;
+        v -= values[j]*si;
+        const nx = co*ca-si*sa;
+        si = co*sa+si*ca;
+        co = nx;
+      }
+      const amp = Math.hypot(u,v);
+      mag.push([r,amp]); re.push([r,u]); im.push([r,v]);
+      if (amp>top) {top=amp; peak=r;}
+    }
+    return {mag,re,im,peak,deltaR:Math.PI/(2*(last-kmin))};
+  }
+  function curves(values) {
+    const p = params(values), mu = [], background = [], chi = [], weighted = [];
+    for (let E=6450; E<=7410; E+=E<6600 ? 0.5 : 2) {
+      const point = absorption(E,p);
+      mu.push([E,point.mu]); background.push([E,point.background]);
+    }
+    for (let j=20*kmin; j<=Math.round(20*p.kmax); j++) {
+      const x = j/20, y = signal(x,p);
+      chi.push([x,y]); weighted.push([x, y*x**p.weight]);
+    }
+    return {mu,background,chi,weighted,...transform(weighted)};
+  }
+
+  // 练习的目标信号固定，重绘或更改参数不会重抽噪声。
+  const data = [];
+  let seed = 6539;
+  function uniform() {
+    seed = (Math.imul(1664525,seed)+1013904223)>>>0;
+    return (seed+0.5)/4294967296;
+  }
+  let norm = 0;
+  for (let j=60; j<=240; j++) {
+    const x = j/20;
+    const noise = Math.sqrt(-2*Math.log(uniform()))*Math.cos(2*Math.PI*uniform());
+    const y = x*x*signal(x,truth)+(0.017+0.00013*x*x)*noise;
+    data.push([x,y]);
+    norm += y*y;
+  }
+  function fitParams(values) {
+    return {...params(values,start),S02:0.85,weight:2,kmax:12};
+  }
+  function fit(values) {
+    const p = fitParams(values), target = [], model = [], residual = [];
+    let err = 0;
+    for (const [x,y] of data) {
+      const pred = x*x*signal(x,p), diff = y-pred;
+      target.push([x,y]); model.push([x,pred]); residual.push([x,diff]);
+      err += diff*diff;
+    }
+    // 统一教学指标为归一化残差范数。常用 EXAFS R-factor 在同一空间为其平方。
+    return {target,model,residual,rw:Math.sqrt(err/norm),rFactor:err/norm};
+  }
+
+  // N 对模型是线性的。每个候选 (R, σ², ΔE₀) 先解析求最优 N，
+  // 再比较 SSE。通过全区间粗搜和局部网格细化减少相位周期性导致的局部极小。
+  function solve(values, trace) {
+    let best = fitParams(values);
+    let loss = fit(best).rFactor*norm;
+    const record = () => {
+      if (Array.isArray(trace)) trace.push({...best,rw:Math.sqrt(loss/norm)});
+    };
+    record();
+    function test(R, sigma2, E0) {
+      const p = {R,sigma2,E0,N:1,S02:0.85};
+      let xx = 0, xy = 0;
+      for (let i=0; i<data.length; i++) {
+        const x = data[i][0], model = x*x*signal(x,p);
+        xx += model*model; xy += model*data[i][1];
+      }
+      const N = clamp(xy/xx,2,8), sse = Math.max(0,norm-2*N*xy+N*N*xx);
+      if (sse < loss) {
+        best = {...defaults,R,sigma2,E0,N};
+        loss = sse;
+      }
+    }
+    for (let i=0; i<=20; i++) {
+      for (let j=-5; j<=5; j++) test(1.75+i*0.025,0.008,2*j);
+    }
+    record();
+    for (let step=0.5; step>1e-5; step/=2) {
+      for (let pass=0; pass<4; pass++) {
+        const b = best;
+        for (let i=-1; i<=1; i++) for (let j=-1; j<=1; j++) for (let l=-1; l<=1; l++) {
+          if (!i && !j && !l) continue;
+          test(clamp(b.R+i*0.025*step,1.75,2.25),
+               clamp(b.sigma2+j*0.007*step,0.001,0.015),
+               clamp(b.E0+l*2*step,-10,10));
+        }
+        if (best === b) break;
+      }
+      record();
+    }
+    return best;
+  }
+  window.EXLab = {
+    defaults:{...defaults}, start:{...start}, truth:{...truth}, edge, k, energy, phase,
+    absorb:(E,p) => absorption(E,params(p)), chi:(x,p) => signal(x,params(p)),
+    curves, fit, solve
+  };
+})();
+
+;
+// Scalable, interactive optical layouts. All coordinates are illustrative.
+function beamline(pdf) {
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const label=(index,x,y,tx,ty,name,sub='',anchor='middle')=>{
+ const offset=y<ty?(sub?33:12):-23;
+ return `<g class="call c${index}${x>420?' downstreamLabel':''}${name==='双晶单色器'?' monoLabel':''}" data-step="${index}" aria-hidden="true">
+ <path d="M${x} ${y+offset} V${(y+offset+ty)/2} L${tx} ${ty}" fill="none" stroke="#a3cbd5" stroke-opacity=".75" stroke-width="1.3"/>
+ <circle cx="${tx}" cy="${ty}" r="3.4" class="spot"/>
+ <text x="${x}" y="${y}" text-anchor="${anchor}">${name}</text>
+ <text x="${x}" y="${y+24}" text-anchor="${anchor}" class="sub">${sub}</text></g>`
+}
+const light=(d,c='#ffad34',thick=4)=>`<g fill="none" stroke="${c}" stroke-linecap="round">
+<path d="${d}" stroke-width="${4*thick}" opacity=".55" filter="url(#blur12)"/>
+<path d="${d}" stroke-width="${1.9*thick}" opacity=".9" filter="url(#blur4)"/>
+<path d="${d}" stroke-width="${thick}"/><path d="${d}" stroke-width="${thick*.45}" stroke="#fffee2"/>
+<path class="rayFlow" d="${d}" stroke-width="${thick*.65}" stroke="#fff" stroke-dasharray="9 67"/></g>`;
+const spark=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" class="spark">
+<circle r="57" fill="url(#flash)"/><path fill="#fff7c3" d="M0 -32 L2 -2 43 0 2 2 0 32 -2 2 -43 0 -2 -2Z"/><circle r="5" fill="#fff"/></g>`;
+const block=(x,y,w,h,dx,dy,front="steel",top="silk",side="side")=>`<g transform="translate(${x} ${y})" stroke="#bbf1ff" stroke-opacity=".45" stroke-width=".8" stroke-linejoin="round">
+<path d="M0 0 l${dx} ${dy} h${w} l${-dx} ${-dy}Z" fill="url(#${top})"/>
+<path d="M${w} 0 l${dx} ${dy} v${h} l${-dx} ${-dy}Z" fill="url(#${side})"/>
+<rect width="${w}" height="${h}" fill="url(#${front})"/></g>`;
+const ring=()=>`<g transform="translate(139,187)">
+<ellipse rx="128" ry="68" cy="35" fill="#010e16" filter="url(#blur12)" opacity=".7"/>
+${repeat(3,i=>`<ellipse rx="110" ry="57" cy="${21-i*6}" fill="none" stroke="${['#355775','#132a40','url(#steel)'][i]}" stroke-width="23"/>`)}
+<ellipse rx="110" ry="57" fill="none" stroke="#52778a" stroke-width="24"/>
+<ellipse rx="110" ry="57" fill="none" stroke="#061a32" stroke-width="15"/>
+<g transform="scale(1 0.518)">${repeat(36,i=>`<g transform="rotate(${i*10})">
+<path d="M100 -1 H88 V1 H100" stroke="#77a6b5" fill="none"/>
+<rect x="94" y="-7" width="32" height="14" rx="2" fill="${i%3?'url(#blue)':'url(#steel)'}" stroke="#c4e8fa" stroke-width=".75"/>
+<rect x="98" y="-6" width="23" height="12" rx="2" fill="#132f46" opacity=".58"/>
+<path d="M103 -6 H117 V6 H103Z" fill="#0a2434"/></g>`).replaceAll('\n','')}</g>
+<ellipse rx="110" ry="57" fill="none" stroke="#ffaa40" stroke-width="8" filter="url(#blur4)"/>
+<ellipse rx="110" ry="57" stroke="#ffd472" stroke-width="2.6" fill="none"/>
+<ellipse class="orbitRun" rx="110" ry="57" stroke="white" stroke-dasharray="13 44" stroke-linecap="round" stroke-width="3" fill="none"/>
+<path d="M-25 58 l10 0 -4 -5 M-15 58 l-5 5" fill="none" stroke="white" stroke-width="2.4"/>
+${repeat(10,i=>`<g transform="translate(${Math.cos((i+.5)*Math.PI/10)*114},${Math.sin((i+.5)*Math.PI/10)*57+12})"><rect x="-4" width="8" height="10" fill="#152a3c" stroke="#91b6cb" stroke-width=".6"/><path d="M-2 3h4M-2 6h4" stroke="#7698ac" /></g>`)}
+<text text-anchor="middle" y="6" fill="#a4d1e5" font-size="16" letter-spacing="2">e⁻</text></g>`;
+const mono=()=>`<g>
+<ellipse cx="344" cy="307" rx="81" ry="20" fill="#020e19" opacity=".55" filter="url(#blur12)"/>
+${block(272,291,108,12,29,-15,"side","steel")}
+${block(303,267,47,20,19,-9)}
+<g transform="rotate(-17 312 244)">${block(278,253,58,13,20,-13,"blue","silk")}</g>
+<g transform="rotate(-17 368 210)">${block(334,200,58,13,20,-13,"blue","silk")}</g>
+</g>`;
+const tube=()=>`<g transform="translate(516 210)">
+<ellipse cx="2" cy="123" rx="69" ry="14" fill="#020e19" filter="url(#blur12)"/>
+<path d="M-43 102 v12 a43 12 0 0 0 86 0 v-12Z" fill="url(#steel)"/>
+<ellipse cy="102" rx="43" ry="12" fill="#98afbd" stroke="#e0f4fc"/>
+<path d="M-29 84v16 a29 9 0 0 0 58 0 v-16Z" fill="url(#steel)"/>
+<ellipse cy="84" rx="29" ry="8" fill="url(#silk)" stroke="#80b8d3"/>
+<path d="M-20 67V83a20 6 0 0 0 40 0V67Z" fill="url(#steel)"/>
+<ellipse cy="67" rx="20" ry="6" fill="#1a445a" stroke="#a3cfe1"/>
+<rect x="-13" y="-94" width="26" height="166" rx="8" fill="url(#glass)" stroke="#c4eeff" stroke-width="1.3"/>
+<rect x="-9" y="-48" width="18" height="105" rx="4" fill="url(#powder)"/>
+${repeat(240,i=>`<circle r="${[.6,1,.75][i%3]}" cx="${Math.sin(i*127.86)*8}" cy="${(i*17.643%102)-47}" fill="${i%2?'#c3deef':'#3c505b'}" opacity=".5"/>`)}
+<path d="M-9 -88V63M8 -88V62" stroke="#fff" opacity=".7" stroke-width="2"/>
+<path d="M-15 -98v15 a15 4 0 0 0 30 0v-15" fill="url(#steel)"/><ellipse cy="-98" rx="15" ry="4" fill="url(#silk)" stroke="#e7ffff"/>
+</g>`;
+const detector=()=>`<g transform="translate(819,210)">
+<ellipse cx="28" cy="170" rx="121" ry="18" fill="#00121c" opacity=".8" filter="url(#blur12)"/>
+<g transform="matrix(.68 -.19 0 1 0 0)">
+<path d="M-154 -157l23 -7H183v314l-23 7Z" fill="#688799"/>
+<path d="M160 -157l23 -7v314l-23 7Z" fill="url(#side)" stroke="#88a7b5"/>
+${repeat(14,i=>`<path d="M165 ${-126+i*20}l14 -4" stroke="#304e61" stroke-width="3"/>`)}
+<rect x="-160" y="-157" width="320" height="314" rx="6" stroke="url(#silk)" stroke-width="3" fill="url(#edge)"/>
+<rect x="-148" y="-145" width="296" height="290" rx="2" stroke="#91c3de" fill="url(#plate)" stroke-width="1"/>
+<rect x="-145" y="-142" width="290" height="284" fill="url(#mesh)"/>
+${[-152,152].map(x=>[-150,0,150].map(y=>`<circle cx="${x}" cy="${y}" r="3.4" fill="#142838" stroke="#8eafc3"/>`).join('')).join('')}
+<g fill="none" stroke="#74eeff">${[18,24,37,45,51,70,74,83,91,96,103,116,121,126,138].map((r,i)=>`
+<circle r="${r}" opacity="${i%3===0?.75:.32}" stroke-width="${i%3===0?7:4}" filter="url(#blur4)"/>
+<circle r="${r}" opacity="${i%3===0?.98:.49}" stroke-width="${i%3===0?2.9:1.3}"/>
+<circle class="grain" r="${r-.4}" stroke="white" stroke-dasharray=".5 1.8 .2 4 .6 2" opacity=".8" stroke-width="${i%3===0?2:1}"/>`).join('')}</g>
+</g></g>`;
+const scatter=()=>`<g>
+<path d="M516 210 L784 98 A81 120 14 0 1 850 323 L516 210" fill="url(#mist)"/>
+${[50,86,117].map((r,j)=>`<g stroke="#64e9ff" fill="none">
+${repeat(14,i=>{const a=i*Math.PI/7;return `<path class="scat" d="M516 210 L${819+.68*r*Math.cos(a)} ${210+r*Math.sin(a)-.19*r*Math.cos(a)}" stroke-opacity="${i%3===1?.47:.16}" stroke-width="${i%3===1?1.55:.9}"/>`})}
+</g>`).join('')}
+<path d="M516 210 L797 100 M516 210 L787 324" fill="none" stroke="#94faff" stroke-width="1.6" opacity=".75"/>
+<path id="direct" d="M516 210 H819" stroke="#fff2ca" stroke-width="2" stroke-dasharray="8 6" opacity=".85"/>
+<path d="M610 210 A94 94 0 0 0 603.5 175.8" fill="none" stroke="#fff" stroke-width="1.7"/>
+<text x="619" y="197" fill="#fff" font-size="20" font-style="italic">2θ</text>
+<path d="M819 210 L833 341" stroke="#506b7a" stroke-width="5"/><ellipse cx="819" cy="210" rx="9" ry="12" fill="#122738" stroke="#99c8dc" stroke-width="2"/>
+</g>`;
+const chamber=(x,y,tag,w=78)=>`<g transform="translate(${x} ${y})">
+${block(-w/2+9,38,w-22,36,14,-6)}
+${block(-w/2-7,70,w+2,10,16,-9)}
+${block(-w/2-5,-27,w,69,18,-13,'blue')}
+<rect x="${-w/2+2}" width="${w-13}" y="-20" height="54" rx="4" fill="#0d2a40" stroke="#749caf"/>
+<text text-anchor="middle" fill="#9af0ff" font-size="21" font-weight="600" x="-4" y="27">${tag}</text>
+<path d="M-14 -11H4M-14 -6H4" stroke="#64c6e2" stroke-width="2"/></g>`;
+const foil=(x,c)=>`<g transform="translate(${x} 210)">
+${block(-12,34,18,53,10,-6)}${block(-25,86,39,8,13,-6)}
+<g transform="skewY(-23)">
+<rect x="-21" y="-56" width="42" height="112" rx="4" fill="url(#steel)" stroke="#b6cadd"/>
+<rect x="-16" y="-42" width="32" height="84" rx="3" fill="${c}" stroke="#a4eaff"/>
+<path d="M-13 -39V38M11 -39V38" stroke="#e1f7ff" opacity=".4"/></g></g>`;
+const absorb=()=>`<g>${chamber(463,210,'I₀',68)}${chamber(703,210,'I₁')}${chamber(919,210,'I₂',71)}
+${foil(578,'#5c8593')}${foil(811,'#ba875d')}
+${light("M578 210 H811","#ffbe55",2.8)}${light("M811 210 H969","#ffbd5e",1.45)}
+${light("M578 205 L578 113","#48ddff",2.4)}
+<path d="M578 210 L558 108 H598Z" fill="#5fdfff" opacity=".23"/>
+<g transform="translate(578,104)"><rect x="-25" y="-23" width="50" height="31" rx="4" fill="url(#steel)" stroke="#8ac8df"/><rect x="-36" y="-48" width="72" height="30" rx="3" fill="url(#blue)" stroke="#c6deef"/><ellipse cy="7" rx="25" ry="6" fill="#082334" stroke="#a2c9d9"/>${repeat(7,i=>`<circle cx="${i*6-18}" cy="7" r="2" fill="#6ae6ff"/>`)}</g>
+${spark(578,210,.63)}</g>`;
+return `<svg viewBox="0 0 1000 420" class="beam" role="img" aria-label="${pdf?'电子储存环切向出光，单色器选能，粉末发生总散射，面探测器记录散射环。':'单色器扫能，电离室监测入射光和透射光，侧面探测荧光，下游有金属参比箔。'}">
+<defs>
+${Object.entries({steel:['#3b5267','#a7c2d5','#e1eef3','#7997ab','#294558','#6a889c'],side:['#182d3e','#466579','#122a3b'],blue:['#305b78','#509ec2','#1f4768','#162f46'],silk:['#89bfce','#eefcff','#92afc4'],edge:['#90aebe','#375871','#19364c','#7c9eb3'],glass:['#c6eeff66','#ffffffff','#63acc966','#cef2ff55','#7fa1b0aa'],powder:['#3f596b','#c7d3db','#748b98','#374550'],mist:['#87f5ff77','#5addff40','#4fe1ff0d']}).map(([n,a])=>`<linearGradient id="${n}" x2="1" y2="${['edge','blue','silk'].includes(n)?1:0}">${a.map((c,i)=>`<stop offset="${i/(a.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`).join('')}
+<radialGradient id="plate"><stop stop-color="#046491"/><stop offset=".55" stop-color="#063958"/><stop offset="1" stop-color="#04172d"/></radialGradient>
+<radialGradient id="flash"><stop stop-color="white"/><stop offset=".1" stop-color="#fffbbb"/><stop offset=".28" stop-color="#ffbb37" stop-opacity=".76"/><stop offset="1" stop-color="#ffa720" stop-opacity="0"/></radialGradient>
+<pattern id="mesh" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0 H0V10" fill="none" stroke="#4a9bb4" stroke-width=".7" opacity=".42"/></pattern>
+<pattern id="floor" width="63" height="39" patternUnits="userSpaceOnUse" patternTransform="matrix(1 0.12 -1 .53 0 0)"><path d="M63 0 H0V39" fill="none" stroke="#a4faff" stroke-width="1" opacity=".11"/></pattern>
+<linearGradient id="bgFade" x2="0" y2="1"><stop stop-color="#000"/><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#111"/></linearGradient>
+<mask id="floorM"><rect width="1000" height="420" fill="url(#bgFade)"/></mask>
+${[4,12].map(i=>`<filter id="blur${i}" x="-240" y="-160" width="1450" height="800" primitiveUnits="userSpaceOnUse" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="${i}"/></filter>`).join('')}
+</defs><rect width="1000" height="420" fill="url(#floor)" mask="url(#floorM)"/>
+${ring()}${mono()}<g class="downstream">${pdf?tube()+detector()+scatter():absorb()}</g>
+${light("M139 244 H312 L368 210 H"+(pdf?516:578))}${spark(312,244,.53)}${spark(368,210,.55)}${spark(pdf?516:578,210,.95)}
+${label(0,128,48,144,127,'电子储存环','同步辐射光源')}
+${label(pdf?1:0,335,376,343,304,'双晶单色器',pdf?'固定能量':'扫描能量')}
+${pdf?label(2,512,42,516,103,'粉末样品','毛细管')+label(3,893,401,907,349,'二维面探测器')+label(2,651,72,684,144,'散射光')+label(1,399,131,407,202,'入射光'):label(0,432,91,466,160,'入射电离室')+label(1,581,381,580,309,'样品')+label(3,621,31,612,65,'荧光探测器')+label(3,736,108,706,159,'透射电离室')+label(3,816,383,812,310,'Mn 参比箔')+label(3,914,75,918,158,'参比电离室')}
+</svg>`;
+}
+
+
+;
+// Insets use a local coordinate system, independent of the beam-line drawing.
+function makeScene(svg,pdf,index) {
+ const layer=document.createElementNS('http://www.w3.org/2000/svg','g');
+ svg.appendChild(layer);layer.classList.add('inset');
+ const stars=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+ const label=(x,y,text,size=21,color='#c4e9fa',anchor='middle')=>`<text text-anchor="${anchor}" x="${x}" y="${y}" font-size="${size}" fill="${color}">${text}</text>`;
+ const hi='#ffcd79',ice='#75edeb';
+ const frame=(title,body)=>`<g transform="translate(452 16)">
+ <rect width="532" height="389" rx="22" fill="#082336" stroke="#548da1" stroke-width="1.25"/>
+ ${label(27,42,title,24,'#ffffff','start')}<path d="M25 62H507" stroke="#386072"/>${body}</g>`;
+ if(index===0){
+  layer.innerHTML=`<circle id="packet" r="6" fill="#fffdee" stroke="#ffa01c" stroke-width="2.6" opacity=".95"/>`;
+  let pt=$('#packet',layer);
+  return f=>{
+   const v=(f*4)%1,a=Math.PI*(.5-v*2.6);
+   const u=v<1/1.3?139+110*Math.cos(a):139+173*(v-1/1.3)/(1-1/1.3);
+   pt.setAttribute('cx',u);pt.setAttribute('cy',v<1/1.3?187+57*Math.sin(a):244)
+  }
+ }
+ if(pdf&&index===1){
+  layer.innerHTML=frame('双晶单色器怎样选出波长？',`
+  ${label(265,104,'nλ = 2d sin θ<tspan baseline-shift="sub" font-size="75%">B</tspan>',28,hi)}
+  <g stroke="#72bace" stroke-width="1.45"><path d="M44 218H488 M44 280H488"/>
+  ${stars(11,i=>`<circle cx="${56+i*42}" cy="218" r="5" fill="#8bbdd5"/><circle cx="${56+i*42}" cy="280" r="5" fill="#8bbdd5"/>`)}</g>
+  <path d="M495 220v58m-5-54 5-5 5 5m-10 50 5 5 5-5" stroke="#c0ddf4" stroke-width="1.8" fill="none"/>
+  ${label(510,256,'d',21)}
+  <path d="M50 126 L218 218 L386 126 M50 188 L218 280 L386 188" fill="none" stroke="#ffc169" stroke-width="3"/>
+  <path id="reflector" d="M50 126 L218 218 L386 126 M50 188 L218 280 L386 188" fill="none" stroke="#fff" stroke-width="5.2" stroke-dasharray="8 60" stroke-linecap="round"/>
+  <path d="M165 218A53 53 0 0 1 171.5 192.5" fill="none" stroke="#c4e9fa" stroke-width="2"/>
+  ${label(130,202,'θ<tspan baseline-shift="sub" font-size="75%">B</tspan>',20)}
+  ${label(265,327,'相邻晶面的光程差为整倍波长',22)}
+  ${label(265,362,'选定晶面间距 d 和角度，得到窄能带',21,ice)}`);
+  const line=$('#reflector',layer);
+  return f=>line.setAttribute('stroke-dashoffset',-f*13*68)
+ }
+ if(!pdf&&index===1){
+  layer.innerHTML=frame('吸收边 · Mn 的 1s 电子',`
+  <path d="M64 305V91m-7 8 7-9 7 9" stroke="#98c6d3" stroke-width="2" fill="none"/>
+  ${label(38,117,'E',24)}
+  <rect x="103" y="88" width="388" height="85" rx="6" fill="#0f4758"/>
+  ${stars(7,i=>`<path d="M103 ${92+i*12}H491" stroke="#59bad1" opacity=".22"/>`)}
+  ${label(381,137,'连续态',23,ice)}
+  <path d="M103 174H491" stroke="#88e6ec" stroke-dasharray="6 5" stroke-width="2"/>
+  ${label(402,201,'电离阈值',20)}
+  <path d="M103 283H491" stroke="#99b8cd" stroke-width="2.4"/>
+  ${label(136,270,'1s',23)}${label(397,268,'内层能级',19)}
+  <circle cx="218" cy="283" r="10" fill="#aacde0"/>
+  <circle cx="256" cy="283" r="10" fill="#06202f" stroke="#ffcd79" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M256 267V119m-7 9 7-10 7 10" stroke="#f5b449" opacity=".8" fill="none" stroke-width="2.4"/>
+  <circle id="freed" cx="256" cy="120" r="11" fill="#ffcb71" stroke="#ffedb7" stroke-width="2.4"/>
+  ${label(205,206,'hν',24,hi)}
+  ${label(266,330,'吸收光子，1s 轨道留下空位',22,'#fff')}
+  ${label(266,362,'光电子动能约为 E − E₀',22,hi)}`);
+  const point=$('#freed',layer);
+  return f=>point.setAttribute('cy',283-164*bound(((f*3+.45)%1-.12)/.45,0,1))
+ }
+ if(!pdf&&index===2){
+  layer.innerHTML=frame('微观放大 · Mn 到 O 的单次散射',`
+  <path d="M98 167H438M98 242H438" stroke="#8db2c4" stroke-dasharray="4 5"/>
+  <defs><radialGradient id="mn3" cx=".3" cy=".25" r=".8"><stop stop-color="#d7fbff"/><stop offset=".45" stop-color="#48b1c7"/><stop offset="1" stop-color="#105470"/></radialGradient><radialGradient id="o3" cx=".3" cy=".25" r=".8"><stop stop-color="#fff0d5"/><stop offset=".45" stop-color="#ed9749"/><stop offset="1" stop-color="#ac522a"/></radialGradient></defs>
+  <path d="M197 105 H347l-10 -6m10 6-10 6" stroke="#6ce6e1" fill="none" stroke-width="3"/>
+  ${label(267,95,'出射光电子波',19,ice)}
+  <path d="M347 302H197l10 -6m-10 6 10 6" stroke="#ffbd63" fill="none" stroke-width="3"/>
+  ${label(267,332,'返回吸收原子的散射波',19,hi)}
+  <path id="outgoing" stroke="#68dddf" fill="none" stroke-width="3"/>
+  <path id="incoming" stroke="#ffbd63" fill="none" stroke-width="3"/>
+  <circle cx="76" cy="205" r="46" fill="url(#mn3)" stroke="#acfeff"/>
+  <circle cx="458" cy="205" r="39" fill="url(#o3)" stroke="#fff4ce"/>
+  ${label(76,214,'Mn',26,'#fff')}${label(458,214,'O',26,'#fff')}
+  ${label(267,371,'往返路程 2R，另有散射相移 δ(k)',20,'#d3f5ff')}`);
+  const a=$('#outgoing',layer),b=$('#incoming',layer);
+  return f=>{
+   const k=4+6*f,phi=f*30*Math.PI,R=1.95;
+   a.setAttribute('d',stars(161,i=>(i?'L':'M')+(100+i*2.1)+' '+(166-23*Math.sin(k*R*i/160-phi)).toFixed(2)));
+   b.setAttribute('d',stars(161,i=>(i?'L':'M')+(100+i*2.1)+' '+(243-13*Math.sin(k*R*(2-i/160)+EXLab.phase(k)-phi)).toFixed(2)));
+  }
+ }
+ if(pdf&&index===2){
+  const pts=Array.from({length:22},(_,i)=>[819+78*Math.cos(i*2.4),210+115*Math.sin(i*2.4)-22*Math.cos(i*2.4)]);
+  layer.innerHTML=stars(pts.length,()=>'<circle r="2.75" fill="#e5ffff" stroke="#78ffff" stroke-width="1"/>');
+  const dots=Array.from(layer.children);
+  return f=>dots.forEach((pt,i)=>{
+   let q=(f*7+i*.21)%1;
+   pt.setAttribute('cx',516+(pts[i][0]-516)*q);pt.setAttribute('cy',210+(pts[i][1]-210)*q)
+  })
+ }
+ if(pdf){
+  layer.innerHTML=`<g transform="matrix(.68 -.19 0 1 819 210)" fill="none">
+  <circle r="116" stroke="#ffe1a6" stroke-width="2.4"/>
+  <circle id="azArc" r="116" stroke="#ffa332" stroke-width="6" stroke-linecap="round" pathLength="100"/>
+  <circle id="azPoint" r="7" fill="#fffbee" stroke="#ffd07e" stroke-width="3"/></g>`;
+  const mark=$('#azPoint',layer),arc=$('#azArc',layer);
+  return f=>{const v=(f*3+.17)%1;arc.setAttribute('stroke-dasharray',`${100*v} 101`);mark.setAttribute('cx',116*Math.cos(v*Math.PI*2));mark.setAttribute('cy',116*Math.sin(v*Math.PI*2))}
+ }
+ layer.innerHTML=`<g transform="translate(45 316)"><rect width="400" height="93" fill="#061e30" stroke="#477f91" rx="12"/>
+ <text id="scanEnergy" x="20" y="32" fill="#ffe19d" font-size="21"></text>
+ <path d="M20 68H379" stroke="#375f74" stroke-width="10" stroke-linecap="round"/>
+ <path id="intensityBar" d="M20 68H379" stroke="#59e3d8" stroke-width="10" stroke-linecap="round" pathLength="100"/></g>`;
+ const txt=$('#scanEnergy',layer),bar=$('#intensityBar',layer);
+ return f=>{const E=6490+Math.round(f*165),v=Math.exp(-EXLab.absorb(E).mu);txt.textContent=E+' eV　  I₁ / I₀ = '+v.toFixed(3);bar.setAttribute('stroke-dasharray',`${v*100} 101`)}
+}
+
+
+;
+/* Mn–O 单散射路径。与 EXLab 同一组相位、振幅和能量关系。 */
+window.waveDemo = function waveDemo(host) {
+  'use strict';
+  const lab = window.EXLab;
+  const id = 'wv'+Math.random().toString(36).slice(2);
+  host.innerHTML = `
+    <style>
+      .wave-demo{color:#112f36;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:24px;align-items:start;font-size:16px;line-height:1.6}
+      .wave-demo.wave-small{grid-template-columns:100%;gap:16px}
+      .wave-figure{min-width:0;border:1px solid #d9e7e6;border-radius:15px;overflow:hidden;background:#fff}
+      .wave-plot,.wave-stage{display:block;width:100%;overflow:hidden;max-width:100%;font-family:inherit}
+      .wave-stage{background:#082131;height:220px}
+      .wave-plot{cursor:crosshair;height:169px;touch-action:pan-y}
+      .wave-ctrl{min-width:0;display:grid;gap:13px}
+      .wave-label,.wave-actions,.wave-reading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+      .wave-label{font-size:16px;color:#112f36;font-weight:600}
+      .wave-number{font-variant-numeric:tabular-nums;color:#007968;font-weight:700}
+      .wave-range[type=range]{display:block;font:inherit;box-sizing:border-box;width:100%;height:44px;min-height:44px;padding:0;margin:0;cursor:pointer;accent-color:#007968}
+      .wave-range:focus-visible,.wave-action:focus-visible{outline:3px solid #007968;outline-offset:3px}
+      .wave-limits{display:flex;justify-content:space-between;margin-top:-7px;color:#516773;font-size:13px;line-height:1.3}
+      .wave-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 13px;border-radius:10px;cursor:pointer;font:inherit;font-weight:600;line-height:1.4;color:#112f36;background:white;border:1px solid #bdcfce}
+      .wave-play{background:#007968;color:white;border-color:#007968;flex:1}
+      .wave-action:hover{filter:brightness(.94)}
+      .wave-sign{padding:13px 15px;background:#f3f8f7;border-radius:12px;display:grid;gap:5px;font-variant-numeric:tabular-nums}
+      .wave-reading{color:#007968;font-size:17px;font-weight:700;line-height:1.4;gap:0 8px}
+      .wave-minus .wave-reading{color:#a6430a}
+      .wave-minus{background:#fff6ee}
+      .wave-detail{color:#516773;font-size:14px;line-height:1.62}
+      .wave-foot{grid-column:1/-1;color:#516773;line-height:1.75;font-size:15px;margin:0}
+      .wave-strong{font-weight:700;color:#112f36}
+    </style>
+    <div class="wave-demo">
+      <div class="wave-figure">
+        <svg class="wave-stage" role="img" aria-label="出射波由锰传到氧，回散射波沿同一路径返回。橙色圆点表示回到锰时的相位正弦。"></svg>
+        <svg class="wave-plot" role="img" aria-label="单壳层 χ(k) 振荡。拖动波数滑块或点击曲线，观察吸收如何相对背景增强或减弱。"></svg>
+      </div>
+      <div class="wave-ctrl">
+        <div>
+          <label for="${id}k" class="wave-label">波数 k <span class="wave-kw wave-number"></span></label>
+          <input class="wave-range wave-k" id="${id}k" type="range" min="3" max="12" value="6" step="0.01" aria-label="光电子波数，单位为每埃">
+          <div class="wave-limits"><span>3</span><span class="wave-energy"></span><span>12</span></div>
+        </div>
+        <div>
+          <label for="${id}r" class="wave-label">Mn–O 距离 R <span class="wave-rw wave-number"></span></label>
+          <input class="wave-range wave-r" id="${id}r" type="range" min="1.75" max="2.25" value="1.95" step="0.005" aria-label="锰氧距离，单位埃">
+          <div class="wave-limits"><span>1.75</span><span>2.25</span></div>
+        </div>
+        <div class="wave-actions">
+          <button class="wave-action wave-play" type="button"></button>
+          <button class="wave-action wave-reset" type="button">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.4 7"/></svg>
+            重置
+          </button>
+        </div>
+        <div class="wave-sign">
+          <div class="wave-reading"><span class="wave-state"></span><span class="wave-chi"></span></div>
+          <div class="wave-detail wave-phi"></div>
+          <div class="wave-detail">比较对象为同一能量下的平滑吸收背景 μ₀。χ 为负时，样品仍在吸收 X 射线。</div>
+        </div>
+      </div>
+      <p class="wave-foot"><span class="wave-strong">回散射波与出射波在 Mn 处干涉，改变吸收概率。</span>Mn 下方的橙点表示 sin[2kR + δ(k)]，它的正负决定这条路径使吸收增强还是减弱。2R 是往返路程，δ(k) 是散射相移。增大 k 会缩短光电子波长，改变 R 则会改变路程，两者都能改变相位。图中把同一路径的去程和回程分开画，波幅已归一化。χ(k) 曲线还计入了散射强度、无序和传播衰减。</p>
+    </div>`;
+
+  const el = name => host.querySelector('.wave-'+name);
+  const root=el('demo'), stage=el('stage'), graph=el('plot');
+  const kInput=el('k'), rInput=el('r'), play=el('play');
+  let width=0, frame=0, fromK=6, startTime=0, lastK=0, cachedKeys='', chart='', ymax=0;
+  const signed = (v,n) => (v<0?'−':'+')+Math.abs(v).toFixed(n);
+  const line = (a,b,c,d,color,extra='') =>
+    `<path d="M${a} ${b}L${c} ${d}" stroke="${color}" fill="none" ${extra}/>`;
+  const label = (x,y,text,color,anchor='middle',size=14,weight=500) =>
+    `<text x="${x}" y="${y}" fill="${color}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}">${text}</text>`;
+  const ball = (x,rad,name,light,base,shadow) => `
+    <defs><radialGradient id="${id}${name}" cx="32%" cy="25%" r="74%">
+      <stop stop-color="${light}"/><stop offset=".51" stop-color="${base}"/><stop offset="1" stop-color="${shadow}"/>
+    </radialGradient></defs>
+    <circle cx="${x}" cy="110" r="${rad+5}" fill="${base}" opacity=".12"/>
+    <circle cx="${x}" cy="110" r="${rad}" fill="url(#${id}${name})"/>
+    ${label(x,116,name,'#082131','middle',16,750)}`;
+  function drawWaves(k,R,phase,sine) {
+    const narrow=width<380, rad=narrow?19:24;
+    const a=narrow?35:55, b=a+(width-2*a)*R/2.25, mid=(a+b)/2;
+    const mint='#6ae5cb', amber='#ffb171', axis='#53727c';
+    function path(base,out) {
+      let d='';
+      for(let j=0;j<=220;j++){
+        const t=j/220, angle=out ? k*R*t : k*R*(2-t)+phase;
+        d += (j?'L':'M')+(a+(b-a)*t).toFixed(2)+' '+(base-18*Math.sin(angle)).toFixed(2);
+      }
+      return `<path d="${d}" fill="none" stroke="${out?mint:amber}" stroke-width="2.2" stroke-linecap="round"/>`;
+    }
+    const guide='stroke-dasharray="3 4"';
+    const v=166-18*sine;
+    const dim=narrow ? R.toFixed(3)+' Å' : 'R = '+R.toFixed(3)+' Å';
+    const gap=narrow?32:52;
+    stage.innerHTML =
+      line(a,34,a,186,axis,guide)+line(b,34,b,186,axis,guide)+
+      line(a,54,b,54,axis)+line(a,166,b,166,axis)+
+      label(mid,23,'出射波   →',mint,'middle',14,600)+
+      label(mid,208,'←   回散射波',amber,'middle',14,600)+
+      path(54,true)+path(166,false)+
+      line(a+rad+8,110,mid-gap,110,'#8daab3')+
+      line(mid+gap,110,b-rad-8,110,'#8daab3')+
+      label(mid,115,dim,'#f1fafa','middle',narrow?13:15,600)+
+      ball(a,rad,'Mn','#defff4','#70dfcc','#209e94')+
+      ball(b,rad-3,'O','#fff0c7','#ffb370','#db773d')+
+      line(a,166,a,v,amber,'stroke-width="2"')+
+      `<circle cx="${a}" cy="${v}" r="9" fill="${amber}" opacity=".2"/><circle cx="${a}" cy="${v}" r="4.5" fill="${amber}" stroke="#fff" stroke-width="1.2"/>`;
+  }
+
+  const left=50, right=18, zero=79, hh=47;
+  const X=x=>left+(x-3)/9*(width-left-right);
+  const Y=y=>zero-hh*y/ymax;
+  function drawGraph(k,R,chi) {
+    const keys=width+'-'+R;
+    if(cachedKeys!==keys) {
+      cachedKeys=keys;
+      const samples=Array.from({length:361},(_,i)=>{
+        const x=3+i/40;
+        return [x, lab.chi(x,{R})];
+      });
+      ymax=Math.ceil(Math.max(...samples.map(p=>Math.abs(p[1])))*20)/20;
+      const path=samples.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(2)+' '+Y(y).toFixed(2)).join('');
+      chart=label(left,20,'χ(k)','#112f36','start',14,650)+label(width-right,20,'k / Å⁻¹','#516773','end',13);
+      for(const y of [ymax,0,-ymax]) {
+        chart+=line(left,Y(y),width-right,Y(y),y?'#dfeae9':'#94b0b0')+
+          label(left-7,Y(y)+4,y?signed(y,2):'0','#516773','end',12);
+      }
+      for(let j=3;j<=12;j+=width<430?3:1) {
+        chart+=line(X(j),zero+hh,X(j),zero+hh+4,'#94b0b0')+
+          label(X(j),zero+hh+21,j,'#516773','middle',12);
+      }
+      chart+=`<path d="${path}" fill="none" stroke="#007968" stroke-width="2.3" stroke-linejoin="round"/>`;
+    }
+    graph.innerHTML=chart+line(X(k),zero-hh,X(k),zero+hh,'#ad4b13','stroke-dasharray="4 3" stroke-width="1.4"')+
+      `<circle cx="${X(k)}" cy="${Y(chi)}" r="5.1" fill="#cf641f" stroke="white" stroke-width="1.6"/>`;
+  }
+
+  function render() {
+    if(width<1) return;
+    const k=+kInput.value, R=+rInput.value, chi=lab.chi(k,{R});
+    const delta=lab.phase(k), phi=2*k*R+delta, sine=Math.sin(phi);
+    lastK=k;
+    el('kw').textContent=k.toFixed(2)+' Å⁻¹';
+    el('rw').textContent=R.toFixed(3)+' Å';
+    el('energy').textContent='光子能量 '+lab.energy(k).toFixed(1)+' eV';
+    el('state').textContent=Math.abs(sine)<.01?'接近背景':chi>0?'吸收增强':'吸收减弱';
+    el('sign').classList.toggle('wave-minus',chi<0);
+    el('chi').textContent='χ = '+signed(chi,4);
+    el('phi').textContent='总相位 '+phi.toFixed(2)+' rad，正弦值 '+signed(sine,2);
+    drawWaves(k,R,delta,sine); drawGraph(k,R,chi);
+  }
+  function resize() {
+    root.classList.toggle('wave-small',host.clientWidth<760);
+    width=stage.clientWidth;
+    if(width>0) {
+      stage.setAttribute('viewBox','0 0 '+width+' 220');
+      graph.setAttribute('viewBox','0 0 '+width+' 169');
+      render();
+    }
+  }
+  function caption(on) {
+    play.innerHTML=`<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="${on?'M3 2h3v12H3zM10 2h3v12h-3z':'M3 1l11 7-11 7z'}"/></svg>`+(on?'暂停扫描':'扫描波数');
+  }
+  function stop() {
+    if(frame) cancelAnimationFrame(frame);
+    frame=0; caption(false);
+  }
+  function tick(time) {
+    const next=Math.min(12,fromK+(time-startTime)/1600);
+    kInput.value=next;
+    if(lastK!==+kInput.value) render();
+    if(next>=12) stop();
+    else frame=requestAnimationFrame(tick);
+  }
+  function select(e) {
+    stop();
+    const pos=e.clientX-graph.getBoundingClientRect().left;
+    kInput.value=3+9*(pos-left)/(width-left-right);
+    render();
+  }
+  const abort=new AbortController();
+  const listen=(node,event,fn)=>node.addEventListener(event,fn,{signal:abort.signal});
+  listen(play,'click',()=>{
+    if(frame) return stop();
+    fromK=+kInput.value>=12?3:+kInput.value;
+    startTime=performance.now();
+    frame=requestAnimationFrame(tick); caption(true);
+  });
+  listen(el('reset'),'click',()=>{stop();kInput.value=6;rInput.value=1.95;render();});
+  listen(kInput,'input',()=>{stop();render();});
+  listen(rInput,'input',render);
+  listen(graph,'pointerdown',e=>{graph.setPointerCapture(e.pointerId);select(e);});
+  listen(graph,'pointermove',e=>{if(graph.hasPointerCapture(e.pointerId)) select(e);});
+  const watcher=new ResizeObserver(resize);
+  watcher.observe(host);
+  caption(false); resize();
+  return ()=>{stop();watcher.disconnect();abort.abort();};
+};
+
+;
+// Isotropic, independent point scatterers of equal amplitude. The displayed
+// interference term is the cross term divided by 2, not the total intensity.
+window.pairDemo = function pairDemo(host) {
+  const root = document.createElement('div');
+  const id = 'pair-' + Math.random().toString(36).slice(2);
+  root.className = 'pair-demo';
+  root.innerHTML = `
+    <style>
+      .pair-demo{color:#112f36;line-height:1.75;font-size:16px;container-type:inline-size;font-family:inherit;font-variant-numeric:tabular-nums}
+      .pair-demo .pair-lead{color:#516773;margin:0 0 16px}
+      .pair-demo .pair-sections{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+      .pair-demo .pair-pane{border-radius:14px;background:#082131;color:#f5fcff;min-width:0;overflow:hidden}
+      .pair-demo .pair-pane-head{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:baseline;padding:15px 18px 0;font-size:15px;font-weight:650;color:inherit}
+      .pair-demo .pair-number{color:#8feedd;font-weight:600;white-space:nowrap}
+      .pair-demo .pair-figure{width:100%;display:block;height:213px;font-family:inherit;overflow:visible}
+      .pair-demo .pair-small{font-size:13px;line-height:1.65;padding:0 18px 15px;color:#c9dbe1}
+      .pair-demo .pair-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 26px;padding:20px 0 5px}
+      .pair-demo .pair-label{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;line-height:1.6;font-size:15px;font-weight:600}
+      .pair-demo .pair-value{color:#007968;white-space:nowrap;font-size:15px;background:none;padding:0}
+      .pair-demo .pair-slider{appearance:auto;-webkit-appearance:auto;display:block;accent-color:#007968;box-sizing:border-box;width:100%;margin:0;height:44px;min-height:44px;cursor:pointer;background:transparent;padding:0}
+      .pair-demo .pair-slider::-webkit-slider-runnable-track{height:7px;box-shadow:none;background:#cfe6e1;border-radius:8px}
+      .pair-demo .pair-slider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:#007968;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #007968;margin-top:-5px;width:17px;height:17px}
+      .pair-demo .pair-tests{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+      .pair-demo .pair-test{display:inline-flex;align-items:center;justify-content:center;padding:8px 15px;border:1px solid #b2d7ce;border-radius:9px;min-height:44px;cursor:pointer;font:inherit;font-size:15px;font-weight:600;line-height:1.4;color:#006456;background:#f3f8f7;box-shadow:none}
+      .pair-demo .pair-test:hover{border-color:#007968;background:#e0f2ee}
+      .pair-demo .pair-test:focus-visible,.pair-demo .pair-slider:focus-visible{outline:3px solid #007968;outline-offset:3px}
+      .pair-demo .pair-hint{font-size:14px;line-height:1.65;color:#516773}
+      .pair-demo .pair-equation{line-height:1.7;margin-top:14px;color:#112f36;padding:14px 17px;border-left:3px solid #007968;background:#f3f8f7;border-radius:0 9px 9px 0}
+      .pair-demo .pair-em{font-weight:700;color:#00665a}
+      .pair-demo .pair-comparison{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);gap:24px;align-items:center;padding-top:20px}
+      .pair-demo .pair-title{font-size:18px;font-weight:700;color:#112f36;margin:0 0 8px}
+      .pair-demo .pair-copy{color:#516773;line-height:1.75;font-size:15px}
+      .pair-demo .pair-math{font-size:16px;font-weight:650;margin:8px 0;color:#00665a;overflow-wrap:anywhere}
+      .pair-demo .pair-chart{width:100%;display:block;height:214px;font-family:inherit}
+      .pair-demo .pair-legend{display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;color:#314e58;font-size:14px}
+      .pair-demo .pair-key{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+      .pair-demo .pair-key::before{content:'';display:inline-block;width:18px;border-top:3px solid #007968}
+      .pair-demo .pair-one::before{border-top:2px dashed #bf5614}
+      .pair-demo .pair-sum{font-weight:650;color:#112f36}
+      @container (max-width:800px){
+        .pair-demo .pair-comparison{grid-template-columns:minmax(0,1fr);gap:16px}
+        .pair-demo .pair-tools{gap:4px 14px}
+      }
+      @container (max-width:674px){
+        .pair-demo .pair-sections,.pair-demo .pair-tools{grid-template-columns:minmax(0,1fr)}
+        .pair-demo .pair-pane-head{padding:12px 14px 0}
+        .pair-demo .pair-small{padding:0 14px 13px}
+        .pair-demo .pair-equation{padding:13px}
+        .pair-demo .pair-test{flex:1;min-width:100px}
+      }
+    </style>
+    <div class="pair-lead">让同一束单色 X 射线照到两个相同的原子。它们的电子云都会散射 X 射线。沿同一方向看，两列弹性散射波频率相同，波峰却未必同时到达。</div>
+    <div class="pair-sections">
+      <div class="pair-pane">
+        <div class="pair-pane-head">原子对的取向<span class="pair-number" data-read="phase"></span></div>
+        <svg class="pair-figure" role="img" aria-label="沿散射矢量 Q 方向的原子间距投影决定相位差" data-graph="atoms"></svg>
+        <div class="pair-small">散射矢量 Q 等于出射波矢减去入射波矢。虚线表示相差整周的等相位面，间距为 2π/Q。</div>
+      </div>
+      <div class="pair-pane">
+        <div class="pair-pane-head">探测器方向的波叠加<span class="pair-number" data-read="intensity"></span></div>
+        <svg class="pair-figure" role="img" aria-label="两列等振幅散射波随时间变化，合波振幅决定相对强度" data-graph="waves"></svg>
+        <div class="pair-small">波形表示电场。探测器记录的平均强度正比于合振幅的平方。单个原子的散射强度取 1。</div>
+      </div>
+    </div>
+    <div class="pair-tools">
+      ${[['q','散射矢量大小 Q',0.1,10,0.01],['r','原子间距 r',1,3,0.01],['a','与 Q 的夹角 α',0,90,1]].map(([key,name,min,max,step]) =>
+        `<div><label class="pair-label" for="${id}-${key}">${name}<span data-read="${key}" class="pair-value"></span></label>
+        <input type="range" class="pair-slider" id="${id}-${key}" min="${min}" max="${max}" step="${step}" data-var="${key}" aria-label="${name}"></div>`
+      ).join('')}
+    </div>
+    <div class="pair-tests">
+      <button type="button" class="pair-test" data-angle="0">同相增强</button>
+      <button type="button" class="pair-test" data-angle="60">反相抵消</button>
+      <span class="pair-hint">两个示例均取 Qr = 2π，只改变原子对的取向。</span>
+    </div>
+    <div class="pair-equation">
+      相位差 <span class="pair-em">Δφ = Qr cos α</span>，两原子的相对强度 <span class="pair-em">I = 2 + 2 cos Δφ</span>。
+      <span data-read="verdict"></span>
+    </div>
+    <div class="pair-comparison">
+      <div>
+        <div class="pair-title">粉末有许多取向，振荡还在吗？</div>
+        <div class="pair-copy">先减去两原子各自的强度之和 2，再除以 2，剩下的干涉项是 cos Δφ。随机取向的粉末中，u = cos α 在 −1 到 1 之间均匀分布。把各方向的干涉项取平均，得到</div>
+        <div class="pair-math">½ ∫<sub>−1</sub><sup>1</sup> cos(Qru) du = sin(Qr) / (Qr)</div>
+        <div class="pair-copy">先拖动 α，粉末平均曲线保持不变。再增大 r，观察曲线的零点怎样靠近。<span class="pair-sum">原子间距越大，随 Q 的振荡越密。</span></div>
+      </div>
+      <div>
+        <div class="pair-legend">
+          <span class="pair-key pair-one">单一取向 <b data-read="one"></b></span>
+          <span class="pair-key">粉末平均 <b data-read="avg"></b></span>
+        </div>
+        <svg data-graph="chart" class="pair-chart" role="img" aria-label="干涉项随 Q 的变化，比较单一取向的余弦和粉末方向平均的 sinc 函数"></svg>
+        <div class="pair-hint">竖线标出当前 Q。第一处粉末零点为 π/r ≈ <span data-read="zero"></span> Å⁻¹。</div>
+      </div>
+    </div>
+    <div class="pair-lead" style="margin:14px 0 0">真实材料中，不同原子对按散射因子加权后叠加。对这里的一对原子，S(Q) − 1 中的 sin(Qr)/(Qr) 乘上 Q，就留下与 sin(Qr)/r 成正比的振荡。这是下一步用正弦变换找回原子间距的依据。</div>`;
+  host.appendChild(root);
+  const getNodes = key => Object.fromEntries([...root.querySelectorAll('[data-' + key + ']')].map(n => [n.dataset[key], n]));
+  const text = getNodes('read'), controls = getNodes('var'), graph = getNodes('graph');
+  const state = { q: Math.PI, r: 2, a: 30 };
+  const tau = 2 * Math.PI;
+  const cyan = '#7bf4d6', peach = '#ffb675', white = '#e8f8fc';
+  const line = (x,y,u,v,c,w=1,d='') => `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="${w}" ${d?'stroke-dasharray="'+d+'"':''}/>`;
+  const label = (x,y,s,c=white,align='middle',size=13) => `<text x="${x}" y="${y}" fill="${c}" text-anchor="${align}" font-size="${size}">${s}</text>`;
+  const path = (d,c,w,dash='') => `<path fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" d="${d}" ${dash?'stroke-dasharray="'+dash+'"':''}/>`;
+  const point = (x,y,c,r=4.5,border='#fff') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${border}" stroke-width="1.5"/>`;
+  const series = (count, x, y) => Array.from({length:count+1}, (_,i) => (i?'L':'M')+x(i/count).toFixed(2)+' '+y(i/count).toFixed(2)).join(' ');
+  const sinc = z => z ? Math.sin(z)/z : 1;
+  const f = x => Math.abs(x)<0.005 ? '0.00' : x.toFixed(2).replace('-','−');
+  function size(svg,h) {
+    const width = Math.max(245, Math.round(svg.clientWidth));
+    svg.setAttribute('viewBox', '0 0 '+width+' '+h);
+    return width;
+  }
+  function scene(w,q,r,a) {
+    const unit = Math.min(48, (w-90)/3);
+    const x = w/2-1.5*unit, y=167, dx=unit*r*Math.cos(a), dy=unit*r*Math.sin(a);
+    const u=x+dx, v=y-dy, step=tau*unit/q;
+    let s = '';
+    for(let p=x-Math.floor((x-10)/step)*step;p<w-10;p+=step)
+      s+=line(p,9,p,y+3,'#254655',1.15,'3 4');
+    s+=line(16,y,w-18,y,'#8daebc',1.4)+path(`M${w-25} 162L${w-17} 167L${w-25} 172`,white,1.7)+label(w-22,y-13,'Q');
+    if(w>378){
+      s+=path('M65 98L32 39L39 43M32 39L32 47',white,1.4)+path('M65 98L98 39L91 43M98 39L98 47',white,1.4);
+      s+=path('M32 39L98 39L92 35M98 39L92 43',cyan,1.8);
+      s+=label(65,31,'Q',cyan)+label(30,75,'k入')+label(100,75,'k出');
+    }
+    if(dx>3) s+=line(u,v,u,y+10,peach,1.3,'4 4');
+    if(dy>2) s+=`<path fill="#7bf4d624" stroke="#7bf4d674" d="M${x} ${y}h28 A28 28 0 0 0 ${x+28*Math.cos(a)} ${y-28*Math.sin(a)} Z"/>`;
+    s+=line(x,y,u,v,'#d7ebe6',3);
+    s+=label(x+dx/2-16*Math.sin(a),y-dy/2-16*Math.cos(a)+4,'r',white,'middle',16);
+    s+=label(w-18,24,'α = '+Math.round(a*180/Math.PI)+'°',white,'end');
+    if(dx>4) s+=line(x,y+14,u,y+14,peach,1.6)+line(x,y+10,x,y+18,peach)+line(u,y+10,u,y+18,peach);
+    s+=label(w/2,202,'沿 Q 的投影  r cos α = '+f(dx/unit)+' Å',peach);
+    for(const [cx,cy,color,name] of [[x,y,cyan,'A'],[u,v,peach,'B']]) {
+      s+=`<circle cx="${cx}" cy="${cy}" r="21" fill="${color}" opacity=".09"/>`+
+        point(cx,cy,color,13,color)+label(cx,cy+4.8,name,'#082131','middle',14);
+    }
+    return s;
+  }
+  function waves(w,phi) {
+    let s = '';
+    const x = t => 45+(w-63)*t;
+    const phase = t => t*tau*2.3;
+    for(const [base,name,c,fn] of [[33,'A',cyan,t=>Math.sin(phase(t))],[91,'B',peach,t=>Math.sin(phase(t)+phi)],
+      [158,'合波',white,t=>Math.sin(phase(t))+Math.sin(phase(t)+phi)]]) {
+      s+=line(x(0),base,x(1),base,'#3c5968',1,'4 4')+label(22,base+4,name,c)+path(series(160,x,t=>base-17*fn(t)),c,2.5);
+    }
+    return s+label(w-18,206,'时间 →','#bad3de','end',12);
+  }
+  function chart(w,q,r,a) {
+    const x = q0 => 34+(w-52)*q0/10, y = b => 104-70*b;
+    const fg = '#516773', green = '#007968', orange = '#bf5614';
+    const one = k => Math.cos(k*r*Math.cos(a)), powder = k => sinc(k*r);
+    let s=label(3,17,'干涉项',fg,'start');
+    for(const v of [-1,0,1])
+      s+=line(x(0),y(v),x(10),y(v),v?'#d5e0e2':'#99adaf')+label(23,y(v)+4,v===-1?'−1':v,fg,'end');
+    for(let i=0;i<=10;i+=2)
+      s+=label(x(i),194,i,fg);
+    s+=label(w-1,17,'Q (Å⁻¹)',fg,'end')+line(x(q),27,x(q),179,'#76929b',1.4,'3 3');
+    for(const [fn,c,lw,dash,rad] of [[one,orange,1.8,'5 4',5.5],[powder,green,2.7,'',4]]) {
+      s+=path(series(400,t=>x(10*t),t=>y(fn(10*t))),c,lw,dash)+point(x(q),y(fn(q)),c,rad);
+    }
+    return s;
+  }
+  function draw() {
+    const {q,r,a} = state, angle=a*Math.PI/180;
+    const phi=q*r*Math.cos(angle), cross=Math.cos(phi), intensity=2+2*cross;
+    const widths=[size(graph.atoms,213),size(graph.waves,213),size(graph.chart,214)];
+    text.q.textContent=f(q)+' Å⁻¹';
+    text.r.textContent=f(r)+' Å';
+    text.a.textContent=a+'°';
+    text.phase.textContent='Δφ = '+f(phi/Math.PI)+'π';
+    text.intensity.textContent='I = '+f(intensity);
+    text.one.textContent=f(cross);
+    text.avg.textContent=f(sinc(q*r));
+    text.zero.textContent=f(Math.PI/r);
+    text.verdict.textContent = cross===1 ? '两列波的波峰重合，合振幅为 2，强度为 4。' :
+      cross===-1 ? '一列波的波峰正遇上另一列的波谷，合振幅和强度都为零。' :
+      cross>0.999 ? '波峰几乎重合，合振幅约为 2，强度约为 4。' :
+      cross<-.999 ? '一列波的波峰正遇上另一列的波谷，散射几乎完全抵消。' :
+      Math.abs(cross)<.005 ? '干涉项接近零，强度约等于两原子单独散射的强度之和。' :
+      cross>0 ? '合波增强，强度大于两个原子分别散射的强度之和 2。' :
+        '两列波部分抵消，合波的强度低于 2。';
+    graph.atoms.innerHTML=scene(widths[0],q,r,angle);
+    graph.waves.innerHTML=waves(widths[1],phi);
+    graph.chart.innerHTML=chart(widths[2],q,r,angle);
+    for(const [key,input] of Object.entries(controls)) input.setAttribute('aria-valuetext',text[key].textContent);
+  }
+  function sync() {
+    for(const [key,el] of Object.entries(controls)) el.value=state[key];
+    draw();
+  }
+  for(const [key,el] of Object.entries(controls)) el.addEventListener('input',()=>{state[key]=Number(el.value);draw()});
+  for(const btn of root.querySelectorAll('button[data-angle]')) btn.addEventListener('click',()=>{
+    state.q=tau/state.r;
+    state.a=Number(btn.dataset.angle);
+    sync();
+  });
+  sync();
+  const observer=new ResizeObserver(draw);
+  observer.observe(graph.atoms);
+  observer.observe(graph.chart);
+  return ()=>{observer.disconnect();root.remove()};
+};
+
+;
+const $=(s,root=document)=>root.querySelector(s);
+const $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
+const colors=['#007c71','#d36b20','#5767a5','#9db2bb'];
+const icons={
+book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
+full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+unfull:'<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>',
+pdf:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/>',
+ex:'<path d="M1 13h3l2-5 3 12 3-17 3 14 2-9 3 5h3"/>',
+measure:'<path d="m14 4 6 6M4 20l7-7M5 9l4-4 10 10-4 4zM4 15v5h5M16 2l6 6"/>',
+data:'<path d="M3 3v18h18M6 15l4-5 4 3 7-9"/>',
+fit:'<path d="M4 6h8m4 0h4M4 12h3m4 0h9M4 18h10m4 0h2"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="18" r="2"/>',
+compare:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16M3 10h18"/>',
+play:'<path d="M7 4l12 8-12 8z" fill="currentColor" stroke-linejoin="round"/>',
+pause:'<path d="M8 5v14M16 5v14" stroke-width="4"/>',
+left:'<path d="M15 6l-6 6 6 6"/>',right:'<path d="M9 6l6 6-6 6"/>',
+arrow:'<path d="M4 12h16m-7 7 7-7-7-7"/>',
+restart:'<path d="M4 10a8.6 8.6 0 1 1 1 7M4 4v6h6"/>',
+layers:'<path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/>',
+list:'<path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1" stroke-width="2.4"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.2" stroke-width="2.3"/>',
+close:'<path d="M6 6l12 12M18 6 6 18"/>',out:'<path d="M10 5H5v14h14v-5M10 14 20 4m-9 0h9v9"/>',
+download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',ok:'<path d="m5 12 5 5 9-10"/>'
+};
+const icon=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${icons[k]||''}</svg>`;
+const chapter=(title,desc='')=>`<h2 class="chap">${title}${desc?`<span class="small">${desc}</span>`:''}</h2>`;
+const tip=(s,warn=false)=>`<div class="tip${warn?' warn':''}">${icon('info')}<div>${s}</div></div>`;
+const stat=(s,v,em=false)=>`<div class="stat ${em?'em':''}"><span>${s}</span><b>${v}</b></div>`;
+const frac=(a,b)=>`<span class="stack"><span>${a}</span><span>${b}</span></span>`;
+const wf=rows=>`<div class="workflow">${rows.map(([t,s],i)=>`<article class="card"><div class="eyebrow">0${i+1} / 04</div><h3>${t}</h3><p>${s}</p></article>`).join('')}</div>`;
+const legend=(...series)=>`<div class="legend">${series.map(([n,c=0,type])=>`<span><i class="${type||''}" style="border-color:${colors[c]}"></i>${n}</span>`).join('')}</div>`;
+const segment=(id,names,active=0)=>`<div class="segment" id="${id}">${names.map((n,i)=>`<button aria-pressed="${active===i}" data-value="${i}">${n}</button>`).join('')}</div>`;
+function choose(id,fn){let buttons=$$('#'+id+' button');buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(el=>el.setAttribute('aria-pressed',b===el));fn(i)})}
+function slider(id,label,min,max,step,value,unit='',dec=0,hint=''){
+return `<label class="ctrl" for="${id}"><span class="row"><span>${label}</span><output for="${id}" id="${id}-value"></output></span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}" data-unit="${unit}" data-dec="${dec}">${hint?`<small>${hint}</small>`:''}</label>`;
+}
+function updateSlider(el,val){
+ if(val!=null)el.value=val;
+ const v=+el.value;
+ el.style.setProperty('--pos',100*(v-el.min)/(el.max-el.min)+'%');
+ if(el.dataset.dec!=null){let txt=v.toFixed(+el.dataset.dec)+(el.dataset.unit?' '+el.dataset.unit:'');$('#'+el.id+'-value').textContent=txt;el.setAttribute('aria-valuetext',txt)}
+ return v;
+}
+function listen(id,fn){const el=$('#'+id);updateSlider(el);el.oninput=()=>fn(updateSlider(el));}
+const bound=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+const nice=n=>+n.toFixed(5);
+let cancelPage=[],redraw,resizeJob;
+const onLeave=dispose=>{if(typeof dispose==='function')cancelPage.push(dispose)};
+const watchWidth=fn=>{redraw=fn;fn()};
+window.addEventListener('resize',()=>{clearTimeout(resizeJob);resizeJob=setTimeout(()=>{if(redraw)redraw()},110)});
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+function ticks(a,b,n=5){
+ let rough=(b-a)/n,base=10**Math.floor(Math.log10(rough));
+ let step=base*([1,2,2.5,5,10].find(f=>f>=rough/base-.0001)||10);
+ let result=[];
+ for(let i=Math.ceil(a/step-1e-6);i<=Math.floor(b/step+1e-6);i++)result.push(nice(i*step));
+ return result
+}
+// Responsive SVG charts use data coordinates for curves and markers.
+function plot(id,series,opt={}){
+ const el=$('#'+id),W=Math.max(218,el.clientWidth),H=opt.h??236;
+ const L=opt.left||48,R=W-14,T=30,B=H-42;
+ const all=series.flatMap(d=>d.a);
+ let [x0,x1]=opt.x||[Math.min(...all.map(d=>d[0])),Math.max(...all.map(d=>d[0]))];
+ let ys=all.filter(d=>d[0]>=x0&&d[0]<=x1).map(d=>d[1]);
+ let min=Math.min(...ys,0),max=Math.max(...ys,0),pad=(max-min)*.1||.1;
+ let [y0,y1]=opt.y||[min===0?0:min-pad,max+pad];
+ const x=v=>L+(v-x0)/(x1-x0)*(R-L),y=v=>B-(v-y0)/(y1-y0)*(B-T);
+ const path=a=>a.map(([u,v],i)=>(i?'L':'M')+x(u).toFixed(2)+' '+y(v).toFixed(2)).join('');
+ const clip=`cut-${id}`;
+ const xt=opt.xt||ticks(x0,x1,Math.max(3,Math.floor((R-L)/(x1>1000?65:52))));
+ let yt=opt.yt||ticks(y0,y1,Math.max(3,Math.floor((B-T)/30)));
+ if(yt.length<3&&!opt.yt)yt=ticks(y0,y1,5);
+ let out=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opt.alt||opt.ylabel+' 随 '+opt.xlabel+' 的变化'}"><defs><clipPath id="${clip}"><rect x="${L-.5}" y="${T}" width="${R-L+1}" height="${B-T+.5}"/></clipPath></defs>
+ <text x="${L-1}" y="16" class="axis">${opt.ylabel||''}</text>
+ ${yt.map(v=>`<path d="M${L} ${y(v)} H${R}" stroke="${v===0?'#b3c8cb':'#e6edee'}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')}
+ ${xt.map(v=>`<path d="M${x(v)} ${B}v5" stroke="#81989d"/><text x="${x(v)}" y="${B+19}" text-anchor="${x(v)>R-10?'end':'middle'}">${v}</text>`).join('')}
+ <path d="M${L} ${T}V${B}H${R}" fill="none" stroke="#a8bfc4"/><text x="${(L+R)/2}" y="${H-3}" class="axis" text-anchor="middle">${opt.xlabel||''}</text><g clip-path="url(#${clip})">`;
+ for(const [a,b,c] of opt.bands||[])out+=`<rect x="${x(a)}" width="${x(b)-x(a)}" y="${T}" height="${B-T}" fill="${c||'#e9f7f4'}" opacity=".68"/>`;
+ for(const d of series){
+  const c=colors[d.c||0]||d.c;
+  if(d.type==='dots'){out+=d.a.filter((_,i)=>!(i%(d.every||1))).map(([u,v])=>`<circle cx="${x(u)}" cy="${y(v)}" r="${W<400?1.85:2.5}" stroke="${c}" fill="white" stroke-width="1.25"/>`).join('')}
+  else{out+=`<path d="${path(d.a)}" stroke="${c}" stroke-width="${d.w||2.1}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${d.dash?'stroke-dasharray="6,5"':''}/>`}
+ }
+ out+='</g>';
+ for(let [u,label,ci=1,v] of opt.marks||[]){
+  if(u<x0||u>x1)continue;
+  let c=colors[ci];
+  out+=`<path d="M${x(u)} ${T}V${B}" stroke="${c}" stroke-width="1.3" stroke-dasharray="4,4"/>`;
+  if(v!=null)out+=`<circle cx="${x(u)}" cy="${y(v)}" r="4.6" fill="${c}" stroke="white" stroke-width="1.7"/>`;
+  if(label)out+=`<text x="${bound(x(u),L+68,R-3)}" y="16" style="fill:${c};font-weight:600" text-anchor="${x(u)>R-50?'end':'middle'}">${label}</text>`
+ }
+ el.innerHTML=out+'</svg>';
+ if(opt.select){
+  el.style.cursor='crosshair';
+  el.onpointerdown=e=>{const r=el.getBoundingClientRect();opt.select(bound(x0+((e.clientX-r.left)*W/r.width-L)/(R-L)*(x1-x0),x0,x1))};
+ }
+}
+function exportTable(name,cols,rows){
+ const blob=new Blob(['\ufeff'+[cols,...rows].map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2500);
+}
+
+;
+function measure(host,pdf) {
+ const steps=pdf?[
+ ['产生同步辐射','接近光速的电子在储存环中被磁场偏转，沿运动方向附近发出强烈的 X 射线。光束线从这里引出一束光，送往实验站。'],
+ ['选出高能单色光','双晶单色器利用布拉格衍射选出窄能带。本例固定在 67 keV，波长约 0.185 Å。波长越短，同一角度能测到的 Q 越大。'],
+ ['样品产生总散射','X 射线被原子的电子云散射。各处的相干散射波叠加，形成尖锐的布拉格峰和较宽的漫散射，两部分都含有结构信息。'],
+ ['记录二维散射环','粉末中晶粒的取向各不相同。同一散射角的光在平板上形成环。探测器记录各像素的强度，沿环积分后得到一维散射谱。']
+ ]:[
+ ['用单色器扫描能量','同步辐射提供宽能谱的 X 射线。逐步转动单色器晶体，让入射能量从 Mn K 边以下扫到边后数百电子伏，同时记录入射强度 I₀。'],
+ ['激发内层电子','光子能量越过电离阈值后，可把 Mn 的 1s 电子激发到连续态，打开新的吸收通道。透射光突然减弱，吸收谱出现台阶。'],
+ ['出射波与散射波干涉','光电子以波的形式传播，邻近的 O 会散射它。返回 Mn 的波随能量改变相位，时而增强、时而削弱吸收概率，于是边后出现振荡。'],
+ ['逐点测量吸收','透射法测样品前后的光强比，荧光法在侧面测特征光子。下游金属箔用于校准能量。光电子波的干涉通过吸收信号间接体现。']
+ ];
+ const seconds=48;
+ host.innerHTML=`<div class="intro">
+ <div class="stage" id="stage" data-current="0">
+ <div class="stageHead"><span class="tag"><span class="led"></span>${pdf?'高能 X 射线总散射':'Mn K 边吸收光谱'}</span><span class="small" id="sceneLabel">实验光路示意</span></div>
+ <div class="diagram">${beamline(pdf)}</div>
+ <div class="subtitles" id="caption"></div>
+ <div class="playbar"><button id="play" aria-label="播放光路演示" title="播放光路演示">${icon('play')}</button><span class="time" id="tm">00:00</span>
+ <input type="range" min="0" max="${seconds}" value="0" step=".1" aria-label="演示进度（秒）" id="seek"><span class="time">00:48</span>
+ <button id="rate" aria-label="切换播放速度" title="切换播放速度">1×</button><button id="replay" aria-label="重新播放" title="重新播放">${icon('restart')}</button>
+ <button id="big" aria-label="放大光路图" title="放大光路图">${icon('full')}</button></div></div>
+ <aside class="story card">
+ <div class="row"><h2 class="inline">${icon('list')}分步讲解</h2><span class="count" id="stepCount"></span></div>
+ <div class="timeline">${steps.map(([t,p],i)=>`<div class="beat"><button data-step="${i}" aria-expanded="false"><span class="num">${i+1}</span>${t}</button><p>${p}</p></div>`).join('')}</div>
+ <p id="narrowText"></p><div class="storyFoot"><button class="btn" id="back">${icon('left')}上一步</button><button class="btn primary" id="next">下一步${icon('right')}</button></div></aside></div>
+ <section id="instrument"></section>
+ ${chapter(pdf?'两个原子怎样产生散射振荡？':'光电子波怎样改变吸收概率？','微观机制')}
+ <div class="card pad" id="micro"></div>
+ ${chapter('上机前要准备什么？','实验检查清单')}
+ ${pdf?wf([
+ ['制备代表性粉末','尽量均匀地装入低背景毛细管，避免颗粒粗大或择优取向。空气敏感样品需密封。透射厚度按组成、装填密度和光子能量估算。'],
+ ['标定探测器几何','用 CeO₂ 或 LaB₆ 等标准粉末确定束心、样品到探测器的距离和面板倾角。用已知结构标样评估仪器展宽与阻尼。'],
+ ['匹配空白与样品','在一致几何和曝光条件下测暗场、空管和样品。原位电池还要评估窗口、集流体、碳及电解液贡献，尽量避免光束穿过多余器件。'],
+ ['检查高 Q 信号','查看原始图上的坏点、饱和、斑点与不完整圆环。比较短曝光重复帧，确认高 Q 区信噪比，检查照射是否引起不可逆变化。']
+ ]):wf([
+ ['选择吸收边','按目标元素、能区及邻近元素的吸收边选择扫描范围。边前建立基线，近边密集采点，边后可按等 k 间隔采点并延长计数。'],
+ ['选择探测模式','均一、厚度合适的样品适合透射。稀释组分常用荧光。估算总吸收和目标元素的边跳，避免透射样品有针孔或太厚。'],
+ ['测参比与重复谱','样品后放 Mn 金属箔，以 ln(I₁/I₂) 记录参比。先按参比对齐能量，再比较各次扫描。检查毛刺、能量漂移和光束损伤后再合并。'],
+ ['核查计数与背景','透射先检查 I₀ 和 I₁ 有无异常。荧光选择目标特征线，逐通道检查死时间、堆积、散射背景和自吸收，排除异常通道。']
+ ])}
+ ${tip(pdf?'高能量与高通量有助于在较短时间内覆盖较大的 Q 范围。图中是常见的透射式粉末实验几何，散射锥、器件间距及光斑均未按实际比例绘制。':'同步辐射的可调能量让实验者可以选择吸收元素。近边区（XANES）对价态与配位对称性敏感，较高能量的边后振荡（EXAFS）主要用于分析近邻结构，两者的分界依体系而变。')}`;
+ const stage=$('#stage'),seek=$('#seek'),play=$('#play'),lab=$('#sceneLabel');
+ let t=0,s=-1,rate=1,running=false,last=0,raf=0,scene,frame=-1;
+ const mobile=matchMedia('(max-width:600px)');
+ function sizeScene(){
+  const detail=stage.classList.contains('detail')&&mobile.matches;
+  $('.beam',stage).setAttribute('viewBox',detail?'440 0 556 420':'0 0 1000 420');
+ }
+ mobile.addEventListener('change',sizeScene);
+ onLeave(()=>mobile.removeEventListener('change',sizeScene));
+ function set(t0){
+  t=bound(t0,0,seconds);
+  updateSlider(seek,t);
+  $('#tm').textContent='00:'+String(Math.floor(t)).padStart(2,'0');
+  const idx=Math.min(3,Math.floor(t/12));
+  const changed=s!==idx;
+  if(changed){
+   const svg=$('.beam',stage);
+   $('.inset',svg)?.remove();
+   stage.classList.toggle('detail',pdf?idx===1:idx===1||idx===2);
+   stage.classList.toggle('readoutDemo',!pdf&&idx===3);
+   sizeScene();
+   scene=makeScene(svg,pdf,idx);
+  }
+  if(changed||Math.floor(t*25)!==frame){scene(reduced.matches?.46:(t-12*idx)/12);frame=Math.floor(t*25)}
+  if(!changed)return;
+  s=idx;
+  stage.dataset.current=s;
+  lab.textContent=document.fullscreenElement===stage?steps[s][0]:'实验光路示意';
+  $$('.beat').forEach((el,i)=>{el.classList.toggle('active',s===i);$('button',el).setAttribute('aria-expanded',s===i)});
+  $('#narrowText').textContent=steps[s][1];
+  $('#caption').textContent=steps[s][1];
+  $('#stepCount').innerHTML=`<b>0${s+1}</b> / 04`;
+  $('#back').disabled=!s;
+  $('#next').innerHTML=s===3?'看探测信号'+icon('right'):'下一步'+icon('right');
+ }
+ function tick(now){
+  if(!running)return;
+  if(!document.hidden)set(t+Math.min(.2,(now-last)/1000)*rate);
+  last=now;
+  if(t>=seconds)run(false);
+  else raf=requestAnimationFrame(tick);
+ }
+ function run(b){
+  cancelAnimationFrame(raf);running=b;
+  if(b&&t>=seconds)set(0);
+  stage.classList.toggle('running',b);
+  play.innerHTML=icon(b?'pause':'play');
+  play.title=b?'暂停演示':'播放光路演示';play.setAttribute('aria-label',play.title);
+  if(b){last=performance.now();raf=requestAnimationFrame(tick)}
+ }
+ function jump(i){run(false);set(i*12)}
+ $$('.intro [data-step]').forEach(el=>el.onclick=()=>jump(+el.dataset.step));
+ $('#back').onclick=()=>jump(s-1);
+ $('#next').onclick=()=>{if(s<3)jump(s+1);else{run(false);$('#instrument').scrollIntoView({behavior:reduced.matches?'instant':'smooth'})}};
+ play.onclick=()=>run(!running);
+ $('#replay').onclick=()=>{set(0);run(true)};
+ $('#rate').onclick=ev=>{rate=({1:1.5,1.5:2,2:.75,.75:1})[rate];ev.currentTarget.textContent=rate+'×'};
+ seek.oninput=()=>{run(false);set(+seek.value)};
+ $('#big').onclick=()=>expand(stage);
+ const fs=()=>{const f=document.fullscreenElement===stage;lab.textContent=f?steps[s][0]:'实验光路示意';$('#big').innerHTML=icon(f?'unfull':'full');$('#big').title=f?'退出全屏':'放大光路图';$('#big').setAttribute('aria-label',$('#big').title)};
+ document.addEventListener('fullscreenchange',fs);
+ onLeave(()=>{cancelAnimationFrame(raf);document.removeEventListener('fullscreenchange',fs)});
+ set(0);
+ if(pdf)scatterScan($('#instrument'));else absorptionScan($('#instrument'));
+ onLeave((pdf?pairDemo:waveDemo)($('#micro')));
+}
+function scatterScan(host){
+ host.innerHTML=`${chapter('从散射环到一维强度曲线','拖动环半径，观察对应的 Q 值')}
+ <div class="card pad"><div class="experiment">
+ <div><div class="row chartlegend"><h3>探测器上的同一圈像素</h3>${legend(['散射强度',0],['选中角度',1])}</div>
+ <div class="ring-demo"><div id="ring"></div><div class="plot" id="profile"></div></div>
+ <div class="note">橙色圆环与曲线上的竖线对应同一个散射角。坏点、遮挡和束挡区域先做掩膜，再将有效像素按角度分组平均。</div></div>
+ <div><div class="controls">${slider('radius','环半径 u',6,195,1,120,'mm')}${slider('dist','样品到平板的距离 L',140,480,5,200,'mm')}</div>
+ <div id="geom" class="readout"></div><p class="note">固定能量 67 keV，理想垂直平板。可点选左图的圆环或曲线，也可拖动滑块。</p></div>
+ </div>
+ <div class="group" style="margin-top:15px"><div class="prose"><div class="formula">2θ = arctan(u / L)　　Q = ${frac('4π sin θ','λ')}</div><p>2θ 是出射光与入射光的夹角。波长 λ 由光子能量决定，λ（Å）≈ 12.3984 / E（keV）。固定板尺寸时，平板越靠近样品，能覆盖的最大散射角越大。</p></div>
+ <div class="prose">${tip('<strong>一条环能直接读出一种键长吗？</strong><br>同一个 Q 处的强度包含多组原子对的干涉。要知道哪些距离更常见，要把宽 Q 范围内的信号一起做变换。下方可以先从两个原子开始试。')}</div></div></div>`;
+ const lam=12.39842/67,zoom=4*Math.PI/lam;
+ const q=(r,l)=>zoom*Math.sin(.5*Math.atan(r/l));
+ const inverse=(v,l)=>l*Math.tan(2*Math.asin(v/zoom));
+ const peaks=[[1.8,.39,.19],[2.37,1.1,.09],[3.12,.92,.08],[3.31,.43,.12],[4.69,.59,.12],[5.58,.73,.13],[6.23,.34,.19],[6.88,.51,.13],[7.32,.43,.14],[8.71,.48,.14],[9.16,.39,.16],[10.2,.33,.21],[11.5,.52,.19],[12.7,.4,.22],[14.95,.33,.13],[15.8,.19,.2],[17.29,.32,.18],[18.41,.19,.29],[19.8,.26,.23],[21.47,.25,.19],[22.9,.16,.17],[24.2,.12,.18],[25.6,.18,.15],[27.6,.13,.3],[29.3,.17,.16]];
+ const intensity=v=>.06+.22*Math.exp(-v/7)+peaks.reduce((s,[m,a,w])=>s+a*Math.exp(-.5*((v-m)/w)**2),0)+.016*Math.sin(v*1.9);
+ function draw(){
+  const r=+$('#radius').value,l=+$('#dist').value,v=q(r,l),qend=q(195,l),a=Math.atan(r/l)*180/Math.PI;
+  $('#geom').innerHTML=stat('散射角 2θ',a.toFixed(2)+'°')+stat('动量转移 Q',v.toFixed(2)+' Å⁻¹',true);
+  let rings='';
+  for(let i=5;i<282;i++)rings+=`<circle r="${i}" fill="none" stroke="#9ef6ff" stroke-width="1.14" opacity="${Math.min(.99,intensity(q(i,l))*.85).toFixed(3)}"/>`;
+  $('#ring').innerHTML=`<svg viewBox="-200 -200 400 400" role="img" aria-label="粉末散射环示意，当前选中半径为${r}毫米"><rect x="-200" y="-200" width="400" height="400" fill="#041b30"/>${rings}<path d="M0 0V200" stroke="#051622" stroke-width="8"/><circle r="11" fill="#061822"/><circle r="${r}" fill="none" stroke="#ffac61" stroke-width="4"/><path d="M0 0H${r}" stroke="#ffb374" stroke-width="3"/><circle cx="${r}" r="6" fill="#ffac61"/></svg>`;
+  const select=value=>{updateSlider($('#radius'),Math.round(inverse(value,l)));draw()};
+  plot('profile',[{a:Array.from({length:850},(_,i)=>{const u=i*qend/849;return [u,intensity(u)]}),w:1.8}],{x:[0,qend],y:[0,1.55],ylabel:'I(Q) / 任意单位',xlabel:'Q / Å⁻¹',marks:[[v,'',1,intensity(v)]],h:222,left:34,select});
+ }
+ $('#ring').onclick=e=>{const rect=$('#ring svg').getBoundingClientRect();updateSlider($('#radius'),400*Math.hypot(e.clientX-rect.left-rect.width/2,e.clientY-rect.top-rect.height/2)/rect.width);draw()};
+ listen('radius',draw);listen('dist',draw);watchWidth(draw)
+}
+function absorptionScan(host){
+ host.innerHTML=`${chapter('扫过 Mn K 边，探测器读到什么？','点击谱图或调整能量')}
+ <div class="card pad"><div class="experiment"><div><div class="row chartlegend"><h3>吸收曲线与入射能量</h3>${legend(['吸收信号',0],['当前能量',1])}</div><div class="plot" id="absorb"></div>
+ <div class="row wrapRow">${segment('spanMode',['吸收边附近','完整能区'])}<button class="btn" id="scanButton">${icon('play')}自动扫能</button></div></div>
+ <div>${segment('mode',['透射模式','荧光模式'])}<div style="margin-top:16px">${slider('energy','入射光能量 E',6490,6650,.5,6544,'eV',1)}</div><div class="readout" id="counts"></div><div id="sigEq"></div></div></div><div id="sigHint"></div>
+ <div class="rule"></div><div class="group prose"><div><h3>透射光为什么会下降？</h3><p>厚度为 t 的均匀样品遵循 I₁ = I₀ exp(−μt)。当 Mn 的 1s 电离通道打开，线性吸收系数 μ 急剧增加，在相同入射强度下，穿过样品的光就会减少。</p></div>
+ <div><h3>荧光探测器接收什么？</h3><p>内层空位被较外层电子填补时，原子可能发射特征 X 射线。探测器筛选 Mn 的特征谱线，记录光子计数。样品过厚、浓度偏高时，荧光自吸收会扭曲振幅。</p></div></div>
+ <div class="tip">${icon('info')}<div>这里以 <strong>6539 eV</strong> 作演示能量原点，取自一种 Mn 金属箔一阶导数首峰的校准约定。实际氧化物的边位与选取的 E₀ 可有差异。示例采用任意计数单位，忽略探测噪声。</div></div></div>`;
+ const energy=$('#energy'),btn=$('#scanButton');
+ let fluor=0,full=0,timer=0;
+ const data=EXLab.curves().mu;
+ const base=E=>.2*Math.exp(-.00042*(E-6539));
+ const mu=E=>EXLab.absorb(E).mu;
+ function draw(){
+  const E=+energy.value,val=mu(E),I0=100000,I1=I0*Math.exp(-val),If=I0*.035*(val-base(E)),a=+energy.min,b=+energy.max;
+  const signal=m=>fluor?.035*(m[1]-base(m[0])):m[1];
+  plot('absorb',[{a:data.map(d=>[d[0],signal(d)])}],{x:[a,b],y:[0,fluor?.052:1.69],ylabel:fluor?'If / I₀':'μt',xlabel:'光子能量 E / eV',h:260,marks:[[6539,'',3],[E,'',1,signal([E,val])]],select:e=>{stop();updateSlider(energy,e);draw()}});
+  $('#counts').innerHTML=stat('入射 I₀','100 000')+stat(fluor?'荧光 I<sub>f</sub>':'透射 I₁',Math.max(0,Math.round(fluor?If:I1)).toLocaleString('en-US'),true);
+  $('#sigEq').innerHTML=`<div class="formula">${fluor?'I<sub>f</sub> / I₀ ≈ '+(If/I0).toFixed(5):'μt = ln(I₀ / I₁) ≈ '+val.toFixed(3)}</div><p class="note">${fluor?'薄样或稀样近似下，扣除背景且计数线性时，这个比值与目标元素的吸收贡献近似成正比。':'电离室电流经校准后代表相对光强。取自然对数得到沿光程的总吸收，示例假定厚度固定。'}</p>`;
+  $('#sigHint').innerHTML=tip(E<6533?'<strong>边前区</strong>　光子能量低于示例电离阈值，样品中的其他吸收过程仍会衰减透射光。':E<6580?'<strong>吸收边与近边区</strong>　观察吸收台阶。近边精细结构还涉及未占据态、局域对称性和多重散射，图中仅示意其形状。':`<strong>边后振荡</strong>　此刻 k ≈ ${EXLab.k(E).toFixed(2)} Å⁻¹。吸收跃升后的小起伏正是要提取的结构信息，下方可以改变光电子波的波长。`);
+ }
+ function stop(){cancelAnimationFrame(timer);timer=0;btn.innerHTML=icon('play')+'自动扫能'}
+ btn.onclick=()=>{if(timer){stop();return}const start=performance.now();btn.innerHTML=icon('pause')+'暂停扫能';const a=+energy.min,b=+energy.max;
+  function go(now){const f=bound((now-start)/11500,0,1);updateSlider(energy,a+(b-a)*(full?f*f:f));draw();if(f<1)timer=requestAnimationFrame(go);else stop()}
+  timer=requestAnimationFrame(go)};
+ choose('mode',i=>{fluor=i;draw()});choose('spanMode',i=>{stop();full=i;energy.min=i?6450:6490;energy.max=i?7410:6650;updateSlider(energy);draw()});listen('energy',()=>{stop();draw()});watchWidth(draw);onLeave(stop)
+}
+
+;
+function dataLesson(host,pdf){
+ host.innerHTML=(pdf?`<div class="experiment"><article class="card panel">
+ <div class="row chartlegend"><h3>倒空间 · 有效散射信号</h3>${legend(['完整 F(Q)',3],['参与变换',0])}</div>
+ <div class="plot" id="fq"></div>
+ <div class="rule"></div>
+ <div class="row chartlegend"><h3>实空间 · 原子对分布</h3>${segment('zoom',['全部距离','放大 Mn–O'])}</div>
+ <div class="plot" id="gr"></div>
+ <p class="note">橙色虚线标出模型输入的两段 Mn–O 距离，分别为 1.93 Å 和 2.15 Å。曲线为数值积分结果，峰顶位置可随截断条件改变。</p>
+ </article>
+ <div class="card panel"><div class="row"><h3>两段键长能分开吗？</h3><button class="tool" id="reset" title="重置参数">${icon('restart')}重置</button></div>
+ <div class="controls">${slider('qmax','积分上限 Qₘₐₓ',8,32,1,24,'Å⁻¹')}
+ ${segment('win',['矩形窗','Lorch 窗'])}</div>
+ <div class="readout" id="dr"></div>
+ <div id="see"></div>
+ <div class="rule"></div><p class="note"><strong>动手试试</strong>　放大 Mn–O 区域，把 Qₘₐₓ 从 12 调到 24 Å⁻¹，再切换窗函数。观察小波纹减弱时，主峰是否也变宽了。</p>
+ <div class="fitActions"><button class="btn" id="lo">12 Å⁻¹</button><button class="btn" id="hi">24 Å⁻¹</button></div></div>
+ </div>
+ ${chapter('从像素强度到距离分布')}
+ ${wf([
+ ['积分得到 I(Q)','用标样几何把有效像素映射到散射角，再换成 Q。先处理暗场、坏点、平场和几何因素，沿方位角积分。'],
+ ['归一化为 S(Q)','匹配空白并校正吸收、偏振、非相干散射等影响。按组成和原子散射因子处理自散射，令高 Q 处的 S(Q) 围绕 1 波动。'],
+ ['突出振荡 F(Q)','减去基线 1 再乘 Q，即 F(Q) = Q[S(Q) − 1]。高 Q 噪声也会被放大，因此按有效信号选择截断位置。'],
+ ['正弦变换得 G(r)','用 sin(Qr) 逐个检验候选距离。某一频率匹配时，各 Q 点的贡献倾向于同向累加，产生可见峰。']
+ ])}
+ ${chapter('怎么看懂 PDF 公式？')}
+ <div class="card pad prose"><div class="group"><div><h3>傅里叶正弦变换</h3><div class="formula">G(r) = ${frac('2','π')} ∫<sub>Qmin</sub><sup>Qmax</sup> W(Q) F(Q) sin(Qr) dQ</div>
+ <p>矩形窗在保留区间内取 1。突然截断会让实空间出现终止波纹。Lorch 窗在高 Q 处逐渐衰减，能减弱波纹，却会牺牲分辨相邻峰的能力。</p></div>
+ <div><h3>相对于平均密度的偏离</h3><div class="formula">G(r) = 4πr [ρ(r) − ρ₀] = 4πrρ₀ [g(r) − 1]</div><p>ρ₀ 表示平均原子数密度。按相应的散射加权定义，G(r) 为正表示该距离出现原子对的密度高于平均背景。负值可来自低于平均的密度，也可能受截断或背景误差影响。</p></div></div>
+ ${tip('<strong>读峰要结合成分。</strong> X 射线对不同元素的散射权重不同，并且随 Q 而变。相近距离的 Mn–O、O–O、Mn–Mn 等贡献可以重叠。不能仅按峰高推断配位数，也不能把单个峰唯一归属到某种原子对。')}
+ <details><summary>查看本页模拟的原子对、权重与边界条件</summary>
+ <p>这里从已知距离合成 F(Q)，演示如何反变换回 G(r)。测试原理页的环图用于几何换算，独立于这里的六组原子对。为突出分辨率效应，本模型用常数权重，略去连续密度背景与仪器效应，纵轴用任意单位。</p>
+ <div class="formula">F(Q) = ∑ᵢ (wᵢ / rᵢ) sin(Qrᵢ) exp(−Q²σᵢ² / 2)</div>
+ <p>Q<sub>min</sub> = 0.5 Å⁻¹，步长 0.05 Å⁻¹。Lorch 窗 W(Q) = sin(x) / x，x = πQ / Q<sub>max</sub>。以下为示意输入，wᵢ 不代表配位数。</p>
+ <div class="readout">${PDFLab.shells.map(v=>stat(v.label+' · '+v.r+' Å','<small>σ '+v.sigma.toFixed(3)+' Å · w '+v.weight.toFixed(2)+'</small>')).join('')}</div></details>
+ </div>`:
+ `<div class="experiment"><article class="card panel">
+ <div class="row chartlegend"><h3>能量空间 · μ(E)</h3>${legend(['模拟吸收',0],['平滑背景 μ₀',1,'dashed'])}</div><div id="mu" class="plot"></div>
+ <div class="rule"></div>
+ <div class="row chartlegend"><h3>波数空间 · 加权振荡</h3>${segment('kw',['χ','kχ','k²χ','k³χ'],2)}</div><div id="kwPlot" class="plot"></div>
+ <div class="rule"></div>
+ <div class="row chartlegend"><h3>距离空间 · 复数变换</h3>${legend(['模',0],['实部',1,'dashed'],['虚部',2])}</div>
+ <div id="ft" class="plot"></div><div class="note">橙色竖线标记输入的 Mn–O 距离 R。模曲线的峰顶尚未做散射相移校正。</div>
+ </article><div class="card panel"><div class="row"><h3>改变傅里叶变换</h3><button class="tool" id="reset">${icon('restart')}重置</button></div>
+ <div class="controls">${slider('kmax','波数上限 kₘₐₓ',7,15,1,12,'Å⁻¹',0,'kₘᵢₙ 固定在 3 Å⁻¹。区间越窄，距离分辨能力通常越低。')}${slider('bond','模型距离 R',1.75,2.25,.005,1.95,'Å',3,'改变距离时，边后振荡的周期与相位随之改变。')}</div>
+ <div class="readout" id="dr"></div><div id="see"></div>
+ <div class="rule"></div><p class="note"><strong>动手试试</strong>　先从 χ 切换到 k³χ，比较低 k 和高 k 的相对振幅。再缩短 k 区间，观察距离峰变宽。不同权重的纵轴刻度会自动调整。</p>
+ ${tip('补零可以让曲线画得更细，无法补回未测到的高 k 信息。多种 k 权重来自同一条谱，不能把独立信息量按权重数翻倍。')}
+ </div></div>
+ ${chapter('怎样从吸收谱中提取微弱振荡？')}
+ ${wf([
+ ['对齐与平均','用同步参比谱校准能量。逐条比较重复扫描，检查损伤和毛刺，确认一致后再合并。选择并记录样品的参考能量 E₀。'],
+ ['归一化与扣背景','拟合边前基线，估计边跳 Δμ₀。用平滑函数估计没有近邻振荡的 μ₀(E)。样条过于灵活会把真实振荡一起扣掉。'],
+ ['从 E 换算到 k','电子动能近似取 E − E₀。将振荡插值到等间隔 k 网格，检查噪声和其他吸收边，选取可用区间。'],
+ ['加权、加窗与变换','kⁿ 加权提升高 k 的相对贡献，也会放大噪声。平滑窗减弱截断波纹。变换后的实部和虚部都带有信息。']
+ ])}
+ ${chapter('从振荡频率估计距离')}
+ <div class="card pad prose"><div class="group"><div><h3>先找出振荡部分</h3>
+ <div class="formula">χ(E) = ${frac('μ(E) − μ₀(E)','Δμ₀(E₀)')}　　k = √<span style="border-top:1px solid">2mₑ(E − E₀)</span> / ℏ</div>
+ <p>采用边跳归一化。能量用 eV 表示时，k（Å⁻¹）约等于 √[(E − E₀) / 3.810]。例如 E 比 E₀ 高 381 eV 时，k 约为 10 Å⁻¹。</p></div>
+ <div><h3>为什么指数里有 2？</h3><div class="formula">χ̃(R) = ${frac('1','√π')} ∫ kⁿ χ(k) Ω(k) exp(−2ikR) dk</div>
+ <p>单散射路径从吸收原子到邻原子，再返回吸收原子，传播总长为 2R。散射又引入随 k 变化的相移，峰顶不能直接读作键长，也没有通用的固定修正量。</p></div></div>
+ <details><summary>查看模型参数与窗口约定</summary><p>示意 Mn–O 单壳层，N = 6，S₀² = 0.85，σ² = 0.005 Å²，ΔE₀ = 0。近边结构仅为示意。合成的平滑背景已知，边跳设为 1。积分区间两端各使用 1 Å⁻¹ 的余弦过渡，Δk 为完整区间宽度，计算步长为 0.05 Å⁻¹。相移与散射振幅的教学函数见拟合实操页。</p></details>
+ </div>`);
+ if(pdf){
+ let lorch=false,zoom=false;
+ function draw(){
+  const p=PDFLab.transform({qmax:+$('#qmax').value,lorch});
+  const x=zoom?[1.52,2.53]:[0,6];
+  const n=p.G.filter(([r,v],i)=>r>1.78&&r<2.29&&v>.6&&p.G[i-1][1]<v&&v>=p.G[i+1][1]).length;
+  plot('fq',[{a:p.F,c:3,w:1.8},{a:p.cut}],{x:[0,32],xlabel:'Q / Å⁻¹',ylabel:'F(Q) / 任意单位',h:207,marks:[[p.qmax,'',1]]});
+  plot('gr',[{a:p.G}],{x,xt:zoom?[1.6,1.8,2,2.2,2.4]:[0,1,2,3,4,5,6],h:235,xlabel:'r / Å',ylabel:'G(r) / 任意单位',marks:[[1.93,''],[2.15,'']],bands:[[1.78,2.3]]});
+  $('#dr').innerHTML=stat('分辨尺度 π/Qₘₐₓ',p.deltaR.toFixed(3)+' Å',true)+stat('输入间距差','0.220 Å');
+  $('#see').innerHTML=tip(`<strong>${n>=2?'出现两个局部极大值':'两组贡献仍合在一起'}</strong><br>${lorch?'Lorch 窗压低高 Q 信号，终止波纹变弱，邻近峰可能合并。':'矩形窗保留到截断点，峰旁可能出现额外波纹。'}π/Qₘₐₓ 是特征尺度，实际能否分峰还取决于峰宽、强度比和噪声。`)
+ }
+ listen('qmax',draw);choose('win',i=>{lorch=!!i;draw()});choose('zoom',i=>{zoom=!!i;draw()});
+ const preset=(v,i)=>{updateSlider($('#qmax'),v);$$('#zoom button')[i].click();$('#win button').click()};
+ $('#lo').onclick=()=>preset(12,1);$('#hi').onclick=()=>preset(24,1);$('#reset').onclick=()=>preset(24,0);watchWidth(draw)
+ }else{
+ let weight=2;
+ function draw(){
+  const R=+$('#bond').value,kmax=+$('#kmax').value,c=EXLab.curves({weight,kmax,R});
+  plot('mu',[{a:c.mu},{a:c.background,c:1,dash:true,w:1.65}],{x:[6450,7410],xlabel:'E / eV',ylabel:'μ(E) / 任意单位',h:192,bands:[[EXLab.energy(3),EXLab.energy(kmax)]],marks:[[6539,'',2]]});
+  plot('kwPlot',[{a:c.weighted}],{x:[3,15],xlabel:'k / Å⁻¹',ylabel:['χ(k)','kχ(k) / Å⁻¹','k²χ(k) / Å⁻²','k³χ(k) / Å⁻³'][weight],h:188,bands:[[3,kmax]],marks:[[kmax,'']],left:52});
+  plot('ft',[{a:c.re,c:1,dash:true,w:1.55},{a:c.im,c:2,w:1.55},{a:c.mag,w:2.6}],{x:[0,5],xlabel:'R / Å',ylabel:'χ̃(R) / 任意单位',h:218,marks:[[R,'']]});
+  $('#dr').innerHTML=stat('未校正峰顶',c.peak.toFixed(2)+' Å',true)+stat('π / (2Δk)',c.deltaR.toFixed(3)+' Å');
+  $('#see').innerHTML=tip(`<strong>峰顶与输入距离相差 ${Math.abs(R-c.peak).toFixed(2)} Å。</strong> 这个差值来自本例的散射相位和变换条件。拟合需要把散射相位纳入模型。`); 
+ }
+ listen('kmax',draw);listen('bond',draw);choose('kw',i=>{weight=i;draw()});$('#reset').onclick=()=>{updateSlider($('#bond'),1.95);updateSlider($('#kmax'),12);$$('#kw button')[2].click()};watchWidth(draw)
+ }
+}
+
+;
+function fitLab(host,pdf){
+ const initial=pdf?PDFLab.start:EXLab.start,fields=pdf?[
+  ['r','短 Mn–O 距离 r₁',1.8,2.08,.001,'Å',3,'两段距离一起移动，r₂ = r₁ + 0.220 Å。'],
+  ['sigma','距离分布宽度 σ',.025,.110,.001,'Å',3,'只改变前两组原子对的本征标准差。'],
+  ['scale','总比例因子 s',.6,1.4,.01,'',2,'同时缩放所有原子对的贡献。']
+ ]:[
+  ['R','平均距离 R',1.75,2.25,.001,'Å',3,'主要改变振荡周期与相位。'],
+  ['N','有效配位数 N',2,8,.01,'',2,'单壳层内的平均近邻数，影响整体振幅。'],
+  ['sigma2','均方相对位移 σ²',.001,.015,.00001,'Å²',5,'增大时，高 k 振幅衰减得更快。'],
+  ['E0','能量零点修正 ΔE₀',-10,10,.01,'eV',2,'改变模型中的 k，与距离 R 相关。']
+ ];
+ let p={...initial},last,solved=false,stageNote='';
+ const calc=()=>pdf?PDFLab.fitting(p):EXLab.fit(p);
+ const blank=calc().rw;
+ host.innerHTML=`<div class="experiment">
+ <div class="card panel"><div class="row chartlegend"><h3>${pdf?'近邻区 G(r)':'单壳层 k²χ(k)'}</h3>${legend(['合成数据',0,'dots'],['计算模型',1],['残差',2])}</div>
+ <div class="plot" id="target"></div><div class="plot" id="residual"></div>
+ <div class="row wrapRow"><span class="note">${pdf?'拟合区间 1.4–4.2 Å，Q 范围 0.5–26 Å⁻¹，矩形窗':'拟合区间 3–12 Å⁻¹，k² 加权，固定 S₀² = 0.85'}</span>
+ <button id="saveData" class="tool">${icon('download')}导出 CSV</button></div>
+ <div class="rule"></div>
+ <div class="row wrapRow"><div><h3>相对残差 <span class="fitScore" id="score"></span></h3><p class="note">初始值 ${(100*blank).toFixed(2)}% · 越接近 0，模型与数据越接近</p></div><div class="note" id="subscore"></div></div>
+ <div id="response" aria-live="polite"></div></div>
+ <div class="card panel">
+ <div class="row"><h3>调整模型参数</h3><button class="tool" id="reset">${icon('restart')}重置</button></div>
+ <div class="controls">${fields.map(([k,l,a,b,st,u,d,h])=>slider('fit-'+k,l,a,b,st,p[k],u,d,h)).join('')}</div>
+ <div class="fitActions"><button class="btn primary" id="solve">${icon('fit')}自动拟合</button><button class="btn" id="reveal" aria-expanded="false">查看真值</button></div>
+ <div id="tracePanel" hidden></div>
+ <div class="note" id="truth" hidden style="margin-top:12px">${pdf?'合成输入为 r₁ = 1.930 Å、r₂ = 2.150 Å、σ = 0.050 Å、s = 1.05。':'合成输入为 R = 1.950 Å、N = 6、σ² = 0.005 Å²、ΔE₀ = 2.50 eV。'}加入了固定随机噪声，最佳拟合参数会有轻微偏差。滑块的小数位仅表示调节步长。</div></div></div>
+ ${chapter('拟合怎样找到一组参数？')}
+ ${wf([
+ ['先假设结构',pdf?'从结构文件生成原子对。这里用六组代表性距离代替完整晶体模型，约束两段最近邻 Mn–O 的间距差。':'从已知或候选结构出发，选择中心原子与散射路径。本例只保留 Mn–O 第一壳层，其他路径假定不存在。'],
+ ['正向计算信号',pdf?'给定原子对的距离和分布宽度，计算 F(Q)，再按与数据相同的 Q 范围变换得到 G(r)。这样模型也包含同样的截断效应。':'用每条路径的振幅、相位、距离和无序度计算 χ(k)，对模型与数据施加相同的权重、窗口和空间变换。'],
+ ['最小化残差','逐点算出数据与模型之差，平方后加权求和。调整参数并重复计算，寻找使目标函数更小的组合。'],
+ ['检验模型','查看残差有没有系统波纹，再换初值、区间或候选模型复算。检查物理约束、参数相关性、不确定度和重复样品的一致性。']
+ ])}
+ <div class="card pad prose" style="margin-top:18px">
+ <h3>怎样判断两条曲线是否接近？</h3>
+ <div class="formula stepsEq"><span>D(p) = ∑ᵢ wᵢ [yᵢ − fᵢ(p)]²</span><span>ε = √<span style="border-top:1px solid">[ D(p) / ∑ᵢ wᵢ yᵢ² ]</span></span></div>
+ <p>yᵢ 是第 i 个数据点，fᵢ(p) 是给定参数 p 后的计算值。实验中常根据误差估计选择权重 wᵢ。本练习让各点等权，显示 100ε%。${pdf?'它对应这里的等权 R<sub>w</sub>。':'同一比较空间下，常见的 EXAFS R 因子取 ε²。模型比零曲线偏得更远时，相对残差可超过 100%。'}</p>
+ ${tip('残差同一侧持续偏高，可能是基线或比例不合适。若峰两侧出现正负相邻的残差，先检查峰位或相位。降到噪声附近后仍需验证模型，单个数值无法证明结构唯一。')}
+ <details><summary>自动拟合实际做了哪些计算？</summary><p>${pdf?'先按粗网格搜索 r₁ 和 σ。对每个候选曲线 g，用 (g·y)/(g·g) 求最优整体比例并限制在滑块范围内。逐级缩小搜索步长。合成数据先在 F(Q) 中加入随 Q 增大的噪声，再做正弦变换，故相邻 r 点的误差相关。':'对 R 和 ΔE₀ 作粗搜索，再逐级细化 R、σ² 和 ΔE₀。对每组参数，N 在这个单壳层模型中线性地影响振幅，可直接投影求其最优值。滑块显示舍入后的参数，页面按这些值重算残差。'}</p><p>使用固定噪声便于重复练习。结果只说明在本例参数范围内的匹配程度，不给出实验置信区间。</p></details></div>
+ ${pdf?pdfFitNotes():exFitNotes()}`;
+ function draw(){
+  last=calc();
+  const t=last.data||last.target,x=pdf?[1.4,4.2]:[3,12],xlabel=pdf?'r / Å':'k / Å⁻¹';
+  const maxv=Math.max(...last.residual.map(v=>Math.abs(v[1])),pdf?4.5:2.2)*1.1;
+  plot('target',[{a:t,c:0,type:'dots',every:$('#target').clientWidth<440?3:2},{a:last.model,c:1,w:2.2}],{x,xlabel,ylabel:pdf?'G(r) / 任意单位':'k²χ(k) / Å⁻²',h:276});
+  plot('residual',[{a:last.residual,c:2,w:1.75}],{x,y:[-maxv,maxv],xlabel,ylabel:'残差（合成数据 − 模型）',h:163});
+  $('#score').textContent=(last.rw*100).toFixed(2)+'%';
+  $('#subscore').textContent=pdf?'长键 r₂ = '+(p.r+.22).toFixed(3)+' Å':'R 因子 = '+last.rFactor.toFixed(5);
+  const close=last.rw<.06;
+  const note=close?'残差已接近本例的噪声水平。打开真值，比较拟合偏差，再试着轻调一个参数。':pdf?(Math.abs(p.r-1.93)>.018?'先对齐前两组峰的位置，再调宽度。后面的峰可以帮助判断整体比例。':'检查峰宽和高度。近邻峰宽度改变会影响峰顶，但整体比例会让所有峰一起缩放。'):(Math.abs(p.R-1.95)>.02?'先让过零点和振荡周期接近。调 R 和 ΔE₀ 观察相位，再调整低 k 与高 k 的振幅。':'对比低 k 和高 k 振幅的偏差。N 会整体缩放，σ² 在高 k 处的影响更明显。');
+  $('#response').innerHTML=tip((stageNote?'<strong>'+stageNote+'</strong> ':solved?'<strong>数值拟合完成。</strong> ':'')+note)
+ }
+ function sync(){for(const [k] of fields)p[k]=updateSlider($('#fit-'+k),p[k]);draw()}
+ const tracePanel=$('#tracePanel');
+ function forget(){solved=false;stageNote='';tracePanel.hidden=true}
+ fields.forEach(([k])=>listen('fit-'+k,v=>{forget();p[k]=v;draw()}));
+ $('#solve').onclick=()=>{
+  const trace=[];
+  const best=pdf?PDFLab.solve(p,trace):EXLab.solve(p,trace);
+  const names=['起点','粗搜','细化','最优'];
+  const stages=[trace[0],trace[1],trace[2],best].map(row=>{
+   const values={...row};for(const [k,,,,,,d] of fields)values[k]=+row[k].toFixed(d);
+   values.rw=(pdf?PDFLab.fitting(values):EXLab.fit(values)).rw;
+   return values
+  });
+  for(let i=1;i<4;i++)if(stages[i].rw>stages[i-1].rw)stages[i]=stages[i-1];
+  tracePanel.innerHTML='<div class="rule"></div><p class="note"><strong>回看拟合过程</strong>　点击各阶段对照曲线和相对残差。</p>'+
+   segment('fitProgress',stages.map((v,i)=>names[i]+'<br><b>'+(v.rw*100).toFixed(2)+'%</b>'),3);
+  tracePanel.hidden=false;
+  function replay(i){
+   p={...stages[i]};solved=i===3;
+   stageNote=['开始搜索前的参数。','大步长搜索，先找到大致范围。','缩小步长，在附近继续搜索。',''][i];
+   sync();
+  }
+  choose('fitProgress',replay);replay(3)
+ };
+ $('#reset').onclick=()=>{forget();p={...initial};if(!$('#truth').hidden)$('#reveal').click();sync()};
+ $('#reveal').onclick=e=>{let n=$('#truth');n.hidden=!n.hidden;e.currentTarget.textContent=n.hidden?'查看真值':'隐藏真值';e.currentTarget.setAttribute('aria-expanded',!n.hidden)};
+ $('#saveData').onclick=()=>{let t=last.data||last.target;exportTable((pdf?'PDF':'EXAFS')+'_模拟拟合',[pdf?'r_A':'k_invA',pdf?'synthetic_G_au':'synthetic_k2chi','model','residual','relative_residual',...fields.map(([k])=>k)],t.map(([x,y],i)=>[x,y,last.model[i][1],last.residual[i][1],last.rw,...fields.map(([k])=>p[k])]))};
+ watchWidth(draw);
+ if(!pdf){
+  const recalc=()=>{let amp=+$('#amp').value,N=5.1/amp;
+   $('#correlate').innerHTML=stat('等效配位数 N',N.toFixed(2),true)+stat('N × S₀²','5.10')};
+  listen('amp',recalc);recalc()
+ }
+}
+function pdfFitNotes(){
+ return `${chapter('从教学模型走向真实 PDF 精修')}
+ <div class="group"><div class="card pad prose"><h3>从晶体结构计算峰形</h3>
+ <p>真实小盒子模型通常从 CIF 出发，用晶胞、空间群、原子坐标、占位和位移参数生成大量原子对。改变晶格会同时移动许多峰，局部畸变可能主要影响部分近邻峰。</p>
+ <div class="formula">G<sub>calc</sub>(r) ∼ ${frac('1','r')} ∑<sub>i≠j</sub> Aᵢⱼ Pᵢⱼ(r − rᵢⱼ) − 4πrρ₀</div>
+ <p>这是实空间示意式。Aᵢⱼ 包含原子对权重和归一化，Pᵢⱼ 描述距离分布。实际还需处理散射因子的 Q 依赖、有限 Q 截断和仪器分辨率。</p>
+ </div>
+ <div class="card pad prose"><h3>建议怎样逐步释放参数？</h3>
+ <ol><li>用标准样约束 <strong>Q<sub>damp</sub></strong> 与 <strong>Q<sub>broad</sub></strong>，区分随 r 的包络衰减和峰展宽。</li>
+ <li>在可信 r 区间先调比例和晶格，再根据残差释放位移参数与少量坐标。保持化学计量、占位与对称性约束。</li>
+ <li>比较短程与较长程区间，考虑相关运动、有限颗粒尺寸和多相。近邻运动若相关，峰可以比独立运动假设更窄。</li></ol>
+ </div></div>
+ ${tip('比较模型时，保持数据处理、Q 区间、r 区间和权重一致。报告 Rw、结构参数及不确定度、拟合区间、仪器参数和差值曲线。常用工具包括 PDFgetX3、PDFgui 与 DiffPy-CMI。')}`;
+}
+function exFitNotes(){
+ return `${chapter('一个配位壳层的振荡由哪些量决定？')}
+ <div class="card pad prose"><h3>单次散射近似</h3>
+ <div class="formula">χ(k) ≈ ∑ⱼ ${frac('Nⱼ S₀² fⱼ(k)','k Rⱼ²')} exp[−2Rⱼ / λ(k)] exp(−2k²σⱼ²) sin[2kRⱼ + δⱼ(k)]</div>
+ <div class="group"><div><p><strong>距离与相位。</strong> Rⱼ 为中心到近邻的距离，δⱼ(k) 是总散射相移。ΔE₀ 调整能量原点，进而改变 k，能与 R 的影响部分抵消。</p><p><strong>振幅。</strong> Nⱼ 是平均配位数，S₀² 是振幅缩减因子，fⱼ(k) 与散射元素有关。λ(k) 是光电子的平均自由程，远路径的贡献会衰减。</p>
+ <p><strong>无序。</strong> σ² 是沿键方向距离涨落的方差，可含热振动和静态分布。高 k 区衰减强，不能仅凭峰变矮断定配位数减少。</p></div>
+ <div>${slider('amp','假设的 S₀²',.65,1,.01,.85,'',2)}
+ <div class="readout" id="correlate"></div><p class="note">当 N × S₀² 为常数时，其余参数相同的单壳层曲线完全重合。用已知配位的标样约束 S₀² 后，N 才更容易解释。</p></div></div>
+ <details><summary>查看教学散射函数与真实路径计算的区别</summary>
+ <p>数值例子中，修正波数 q = √(k² − ΔE₀ / 3.809982)，在上述单壳层公式里用 q 代替 k。取 f(q) = 0.65 exp(−0.055q)，λ(q) = 6 + 0.70q，δ(q) = 0.75 − 0.70q + 0.18 sin(0.45q)。这些经验函数只用于说明参数灵敏度。</p>
+ <p>实际可用 FEFF 从结构计算各条路径的散射振幅与相位。在 Artemis 或 Larch 中，将路径半程长度写为 R<sub>eff</sub> + ΔR，并考虑路径简并度。若 FEFF 路径已经包含简并度，调整振幅时需避免重复乘入相同的配位数。</p></details></div>
+ ${chapter('给拟合参数设定合理上限')}
+ <div class="group"><div class="card pad prose"><h3>数据点很多，独立信息有多少？</h3>
+ <div class="formula">N<sub>ind</sub> ≈ 2 Δk ΔR / π + 1</div>
+ <p>举例来说，若 k 取 3–12 Å⁻¹，R 取 1.0–2.2 Å，则约有 7.9 个独立点。这里的 ΔR 指拟合窗口宽度。不同约定的常数项可为 1 或 2，所得数值仅是估计。尽量让自由参数明显少于独立点。</p></div>
+ <div class="card pad prose"><h3>真实谱通常怎样分析？</h3><p>先做能量对齐、归一化和背景扣除，再按目标壳层选 k 与 R 窗口。常在 R 空间同时拟合实部和虚部，并回看 k 空间振荡。这里用只有一条路径的 k 空间例子来隔离参数效应。</p><p>先检验第一壳层，再按结构依据加入更远壳层或多重散射。报告路径、约束、窗口、权重、参数误差和相关系数。</p></div></div>`;
+}
+
+;
+function compare(host) {
+  const rows = [
+    ['怎样测','固定高能 X 射线的波长，用面探测器同时记录多个角度的散射强度。','扫描 Mn K 边附近及边后的入射能量，记录透射光或特征荧光。'],
+    ['谁在干涉','不同原子散射出的 X 射线。布拉格峰和相干漫散射都提供信息。','从 Mn 出发的光电子波与邻近原子散射回来的电子波。干涉改变吸收概率。'],
+    ['看谁的结构','光束照到的各类原子对按散射能力加权，能比较近邻与更远距离的有序性。','以 Mn 为中心看周围的配位环境。不同物相、不同位点的 Mn 都会贡献。'],
+    ['怎样读距离','由 F(Q) 正弦变换得到 G(r)。相互重叠的原子对可能让峰顶偏离单个键长。','由 χ(k) 变换到 R 空间。相移会改变峰的位置，须通过路径模型求键长。']
+  ];
+  const cases = [
+    {
+      name:'Mn–O 缩短', R:1.89, sigma2:0.005, other:2.14,
+      pdf:'短距离一侧的峰向左移动。另一组原子对位置固定，两个峰更容易分开。',
+      ex:'振荡的过零点移动。键长缩短 0.06 Å 时，在 k = 10 Å⁻¹ 处，路径相位 2kR 减少 1.2 弧度。',
+      check:'两种信号都支持 Mn–O 缩短。实际比较要让键长的变化超过不确定度，并检查能量校准、ΔE₀ 与 R 的相关性。仅凭键长变化还不能确定 Mn 的价态。'
+    },
+    {
+      name:'Mn–O 分布变宽', R:1.95, sigma2:0.010, other:2.14,
+      pdf:'同样数量的 Mn–O 距离分散到更宽的区间，近邻峰降低，与相邻峰的重叠增多。',
+      ex:'高 k 振幅衰减更明显。k = 10 Å⁻¹ 时，振幅比为 exp(−2k²Δσ²) = exp(−1) ≈ 0.37，模型中的配位数仍为 6。',
+      check:'峰降低也可能源于距离分布变宽。控制温度，比较多个 k 权重，并用标准样约束 S₀²。热振动、静态无序和未分辨的长短键都可能增大单壳层 σ²。'
+    },
+    {
+      name:'其他原子对移动', R:1.95, sigma2:0.005, other:2.03,
+      pdf:'另一种金属 M 与氧的距离缩短，原先的肩峰并入 Mn–O 峰。总峰的形状和峰顶位置都会变化。',
+      ex:'两条曲线重合。模型只计算 Mn–O 第一壳层的单散射，M–O 没有直接进入这条路径。',
+      check:'可以先检验其他原子对重叠的解释，再测 M 的吸收边或尝试多组分 PDF 拟合。真实材料中，更远壳层和多重散射仍可能改变 Mn 边谱线。'
+    }
+  ];
+  const questions = [
+    ['面探测器拍到一圈圈散射环，怎样得到一维 I(Q)？',
+      ['按环半径直接给出键长','校准几何后沿环积分','仅保留最强布拉格峰'],1,
+      '标样确定束心、距离和探测器倾角。屏蔽坏点及挡光块阴影后，将对应同一 Q 的像素沿方位角积分。原子对距离要用一段 Q 范围的信息恢复。'],
+    ['在高 Q 信噪比足够时，把 Qₘₐₓ 从 12 提高到 24 Å⁻¹，π/Qₘₐₓ 怎样变化？',
+      ['约从 0.26 降至 0.13 Å','约从 0.13 升至 0.26 Å','保持不变'],0,
+      'π/Qₘₐₓ 是有限截断带来的特征长度尺度。它减半有利于分辨近邻峰，实际能否分开还受本征峰宽、噪声和窗函数影响。'],
+    ['Mn K 边之后，吸收曲线上为什么会出现振荡？',
+      ['样品在周期性旋转','荧光光子绕原子往返','出射与返散射光电子波干涉'],2,
+      '改变入射光子能量会改变光电子波数 k，往返相位随之变化，吸收概率被周期性调制。透射和荧光都能反映这种变化。'],
+    ['透射实验中，校正后的入射强度为 100，透射强度为 25。此时 μt 约为多少？',
+      ['0.25','1.39','4.00'],1,
+      '透过率为 25/100 = 0.25。由 Iₜ = I₀ exp(−μt) 得 μt = ln(100/25) = ln 4 ≈ 1.39。'],
+    ['未经相移校正的 |χ(R)| 第一峰在 1.60 Å，怎样报告 Mn–O 键长？',
+      ['直接报告 1.60 Å','固定加上 0.50 Å','拟合含相移的 Mn–O 路径'],2,
+      '散射相移随原子种类和 k 改变。用含相位信息的 χ(k) 或复数 χ(R) 拟合，并报告距离及其不确定度。'],
+    ['PDF 近邻峰与 EXAFS 振幅同时降低，能直接断言出现氧空位吗？',
+      ['先排查无序、重叠与测量效应','能，双重证据已足够','能，振幅降幅就是空位比例'],0,
+      '先检验距离分布、相组成、S₀²、背景与荧光自吸收等因素。即便拟合得到更小的有效配位数，也应结合独立的氧含量或缺陷证据。']
+  ];
+  const scoreRow = () => `<div class="row" style="flex-wrap:wrap">
+    <span data-score class="highlight"></span><button type="button" data-reset class="btn">${icon('restart')}重新答题</button></div>`;
+  host.innerHTML = `
+  <div class="card matrix" role="table" aria-label="PDF 和 EXAFS 的测试与分析对照">
+    <div role="row"><strong role="columnheader">比较项</strong><p role="columnheader"><strong>X 射线 PDF</strong></p><p role="columnheader"><strong>Mn K 边 EXAFS</strong></p></div>
+    ${rows.map(([q,a,b])=>`<div role="row"><strong role="rowheader">${q}</strong><p role="cell">${a}</p><p role="cell">${b}</p></div>`).join('')}
+  </div>
+  ${chapter('同一组 Mn–O 键，在两张谱上会怎样变化？','钠离子电池正极 · 模拟示例')}
+  <section class="card pad prose">
+    <p>假设层状正极含有 Mn 和另一种金属 M。先看一个简化模型，固定 Mn 周围有 6 个 O，每次只改一个结构参数。切换情景，比较变化前后的曲线。</p>
+    <div style="margin-top:16px">${segment('compare-case',cases.map(c=>c.name))}</div>
+    <div class="readout" id="compare-values"></div>
+    <div class="row chartlegend" style="margin:18px 0 14px">
+      <span class="eyebrow">两种信号 · 同一结构假设</span>
+      ${legend(['变化前',1,'dashed'],['变化后',0])}
+    </div>
+    <div class="group">
+      <div><h3 class="charthead">PDF 近邻峰</h3><div id="compare-pdf" class="plot"></div><p id="compare-pt" style="margin-top:10px"></p></div>
+      <div><h3 class="charthead">Mn K 边 EXAFS 振荡</h3><div id="compare-ex" class="plot"></div><p id="compare-et" style="margin-top:10px"></p></div>
+    </div>
+    <div id="compare-check" aria-live="polite"></div>
+    <details><summary>这两张模拟谱怎样计算？</summary>
+      <p>PDF 仅取两组高斯分布的原子对贡献。各项用 A sin(Qr₀) exp(−Q²σ²/2) / r₀ 表示，从 0.5 到 26 Å⁻¹ 做正弦变换。Mn–O 和 M–O 的相对系数 A 分别取 1.95 和 1.10，M–O 的 σ 固定为 0.070 Å。这里省略其他原子对、密度基线与仪器效应。</p>
+      <p>EXAFS 只保留一条 Mn–O 单散射路径，使用与前面相同的教学散射函数，固定 N = 6、S₀² = 0.85、ΔE₀ = 0 eV。两个模型共用 Mn–O 平均距离和距离方差。示意参数用于隔离单因素影响，实际结构变化可能相互耦合。</p>
+    </details>
+  </section>
+  ${chapter('做充放电实验时，怎样安排对照？')}
+  <section class="card pad prose">
+    <p><strong>先对齐电化学状态。</strong>选取初始、充电中段、充电末端和放电末端等状态。记录每张谱的采集起止时间，对照实测容量、电压、充放电方向和温度。若一扫期间电压剧变，谱线可能混合多个状态。</p>
+    <p><strong>让背景与标样可追溯。</strong>PDF 测同几何的空电池，并评估窗口、导电碳和集流体的贡献。<a class="link" href="https://journals.iucr.org/s/issues/2020/05/00/fv5128/index.html" target="_blank" rel="noopener">DRIX 电池实验</a>单独测量了空电池和导电碳背景。XAS 同步测参考箔校能，比较重复短扫与新照射点，排查束流引起的变化。</p>
+    <p><strong>区分近邻与中程变化。</strong>信噪比允许时，分别拟合 PDF 的 1.5–4 Å 和 8–20 Å 区间。若 Mn–O 近邻基本稳定、较远距离的峰明显衰减，先检查仪器分辨率和相组成，再检验层间堆垛无序或有序畴缩小等模型。</p>
+    ${tip('比较两种方法得到的同一结构参数及其不确定度。不同定义的峰位、峰高或拟合残差不能直接相减来判断哪种方法更准确。',true)}
+  </section>
+  ${chapter('用六道题检查理解')}
+  <section class="card pad" id="compare-quiz">
+    ${scoreRow()}
+    <p class="note" style="margin-top:9px">每题单选，点击后立即显示解析。可以改选，按当前答案计分。</p>
+    <div>${questions.map(([title,opts],i)=>`
+      <div class="question">
+        <h3 id="q-title-${i}">${i+1}. ${title}</h3>
+        <div class="options" role="group" aria-labelledby="q-title-${i}">${opts.map((opt,j)=>`<button type="button" class="btn" aria-pressed="false">${'ABC'[j]}. ${opt}</button>`).join('')}</div>
+        <div class="quiz-reply" role="status"></div>
+      </div>`).join('')}</div>
+    <div class="rule"></div>
+    ${scoreRow()}
+  </section>`;
+
+  // Isolate the pair contributions to G(r) using a fixed rectangular Q window.
+  function pairContribution({R,sigma2,other}) {
+    const terms=[];
+    for(let i=10;i<=520;i++) {
+      const q=i/20;
+      const amp=1.95*Math.sin(q*R)/R*Math.exp(-q*q*sigma2/2)
+          +1.1*Math.sin(q*other)/other*Math.exp(-0.5*(q*.07)**2);
+      const weight=(i===10||i===520) ? 0.5 : 1;
+      terms.push([q,weight*amp]);
+    }
+    return Array.from({length:201},(_,i)=>{
+      const r=1.5+i/200;
+      return [r,terms.reduce((s,[q,f])=>s+f*Math.sin(q*r),0)*0.1/Math.PI];
+    });
+  }
+  const base={R:1.95,sigma2:.005,other:2.14};
+  const signals=[base,...cases].map(p=>({
+    pdf:pairContribution(p),
+    ex:EXLab.curves({N:6,S02:.85,E0:0,weight:2,kmax:12,R:p.R,sigma2:p.sigma2}).weighted
+  }));
+  let current=0;
+  function drawSignals(){
+    const curves=key=>[{a:signals[current+1][key],c:0,w:2.6},{a:signals[0][key],c:1,w:1.9,dash:true}];
+    plot('compare-pdf',curves('pdf'),{ylabel:'G(r) 分量（任意单位）',xlabel:'r (Å)',x:[1.5,2.5],y:[-1.5,8],yt:[0,2,4,6,8],xt:[1.5,1.75,2,2.25,2.5],left:34,h:228});
+    plot('compare-ex',curves('ex'),{ylabel:'k²χ(k) (Å⁻²)',xlabel:'k (Å⁻¹)',x:[3,12],y:[-2.2,2.2],yt:[-2,-1,0,1,2],xt:[3,5,7,9,12],left:34,h:228});
+  }
+  function scenario(i) {
+    current=i;
+    const item=cases[i];
+    const read=(label,key,digits)=>{
+      const a=base[key].toFixed(digits), b=item[key].toFixed(digits);
+      return stat(label,a===b?a+'（不变）':a+' → '+b,a!==b);
+    };
+    $('#compare-values').innerHTML=read('Mn–O 距离 (Å)','R',2)+read('Mn–O 方差 σ² (Å²)','sigma2',3)+read('M–O 距离 (Å)','other',2);
+    $('#compare-pt').textContent=item.pdf;
+    $('#compare-et').textContent=item.ex;
+    $('#compare-check').innerHTML=tip('<strong>怎样判断？</strong> '+item.check);
+    drawSignals();
+  }
+  choose('compare-case',scenario);
+  scenario(0);
+  watchWidth(drawSignals);
+
+  const answers=questions.map(()=>-1);
+  const quiz=$('#compare-quiz');
+  const blocks=$$('.question',quiz);
+  function updateScore() {
+    const done=answers.filter(a=>a>=0).length;
+    const correct=answers.filter((a,i)=>a===questions[i][2]).length;
+    const s=done===questions.length ? '本次得分 '+correct+' / '+questions.length+' 分' :
+      '已答 '+done+' / '+questions.length+' 题，答对 '+correct+' 题';
+    $$('[data-score]',quiz).forEach(el=>el.textContent=s);
+  }
+  blocks.forEach((block,i)=>{
+    const btns=$$('button',block);
+    const answer=questions[i][2];
+    btns.forEach((b,j)=>b.onclick=()=>{
+      answers[i]=j;
+      btns.forEach((el,k)=>{
+        el.setAttribute('aria-pressed',k===j);
+        el.classList.toggle('correct',k===j&&j===answer);
+      });
+      const right=j===answer;
+      $('.quiz-reply',block).innerHTML=tip('<strong>'+(right?'答对了。':'再想一想。正确选项是 '+ 'ABC'[answer]+'。')+'</strong> '+questions[i][3],!right);
+      updateScore();
+    });
+  });
+  $$('[data-reset]',quiz).forEach(btn=>btn.onclick=()=>{
+    answers.fill(-1);
+    $$('.quiz-reply',quiz).forEach(el=>el.innerHTML='');
+    $$('.options button',quiz).forEach(el=>{el.classList.remove('correct');el.setAttribute('aria-pressed','false')});
+    updateScore();
+    quiz.scrollIntoView({block:'start'});
+    $('.options button',quiz).focus({preventScroll:true});
+  });
+  updateScore();
+}
+
+;
+const sections=[['measure','测试原理'],['data','数据处理'],['fit','拟合实操'],['compare','对比与应用']];
+const sources=[
+ ['总散射与 PDF',[
+ ['SPring-8 · 高能 X 射线总散射与二维探测','光路、Q 与散射角、正弦变换和实空间分辨率','https://journals.iucr.org/s/issues/2018/06/00/il5011/'],
+ ['NSLS-II · 28-ID-2 样品制备','粉末装管、样品厚度及束线实验条件','https://wiki-nsls2.bnl.gov/beamline28ID2/index.php/Sample_Preparation'],
+ ['IUCr · Debye 散射公式','式 3 给出自散射和原子对干涉项','https://journals.iucr.org/m/issues/2024/03/00/ro5040/index.html'],
+ ['IUCr · 分辨率和截断效应','式 21 给出 Lorch 窗，讨论平滑和峰展宽','https://journals.iucr.org/j/issues/2025/04/00/yr5150/index.html'],
+ ['DiffPy · PDFgui 使用手册','结构精修、Qdamp、Qbroad 和原子相关运动','https://www.diffpy.org/diffpy.pdfgui/manual.html']]],
+ ['吸收谱与 EXAFS',[
+ ['Newville · Fundamentals of XAFS','吸收机制、样品条件、实验、数据处理与模型推导，英文 PDF','https://docs.xrayabsorption.org/tutorials/XAFS_Fundamentals.pdf'],
+ ['APS · 12-BM 实验问答','透射、荧光、参比和采集方式','https://12bm.xray.aps.anl.gov/FAQ.html'],
+ ['FAME / SSHADE · Mn 箔 K 边参比','6539 eV 的标定约定与实测能量范围','https://www.sshade.eu/data/SPECTRUM_OP_20180313_001/details'],
+ ['Larch · 傅里叶变换','变换约定、窗函数与复数信号','https://xraypy.github.io/xraylarch/xafs_fourier.html'],
+ ['Larch · FEFF 路径','散射振幅、相移和路径参数','https://xraypy.github.io/xraylarch/xafs_feffpaths.html'],
+ ['Larch · 拟合与信息量','目标函数、独立点数、拟合区间与参数约束','https://xraypy.github.io/xraylarch/xafs_feffit.html']]],
+ ['电池应用',[
+ ['Diamond · DRIX 原位电池','原位 PDF 的背景控制、样品位置与电池设计','https://journals.iucr.org/s/issues/2020/05/00/fv5128/index.html']]]
+];
+const src=$('#sources');
+src.innerHTML=`<div class="row modalTop"><h2 id="refTitle">学习资料</h2><button class="tool" aria-label="关闭资料" id="closeModal">${icon('close')}</button></div><div class="refbody"><p>课堂演示可离线使用。下面的光源资料、论文和软件手册需联网打开。</p>
+ <div class="prose"><details><summary>常用缩写、符号与单位</summary><ul>
+ <li><strong>PDF</strong> · Pair Distribution Function，原子对分布函数。本课讨论 X 射线总散射得到的约化函数 G(r)。</li>
+ <li><strong>XAS</strong> · X-ray Absorption Spectroscopy，X 射线吸收谱。近边区称为 XANES，扩展区的精细结构称为 EXAFS。</li>
+ <li><strong>EXAFS</strong> · Extended X-ray Absorption Fine Structure，扩展 X 射线吸收精细结构。</li>
+ <li><strong>Å</strong> 是埃，1 Å = 0.1 nm。r 和 R 都用来表示距离，单位为 Å。注意 EXAFS 变换的 R 坐标还受散射相移影响。</li>
+ <li><strong>Q 和 k</strong> 都以 Å⁻¹ 表示。Q 表示 X 射线散射矢量的大小，k 表示光电子波数。能量单位 eV 为电子伏，1 keV = 1000 eV。</li></ul></details></div>
+ <div class="refs">${sources.map(([g,links])=>`<h3>${g}</h3>${links.map(([t,d,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer"><span><b>${t}</b><small>${d}</small></span>${icon('out')}</a>`).join('')}`).join('')}</div></div>`;
+$('#closeModal').onclick=()=>src.close();src.onclick=e=>{const r=src.getBoundingClientRect();if(e.target===src&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))src.close()};
+$('#library').innerHTML=icon('book')+'<span>学习资料</span>';
+$('#library').setAttribute('aria-label','学习资料');
+$('#library').onclick=()=>{src.showModal();src.scrollTop=0};
+async function expand(element){
+ try{
+  if(document.fullscreenElement){await document.exitFullscreen();if(element===document.documentElement)return;}
+  if(element!==document.documentElement||!document.fullscreenElement)await element.requestFullscreen();
+ }catch{if(element!==document.documentElement){element.classList.toggle('stage-large');$('#big').innerHTML=icon(element.classList.contains('stage-large')?'unfull':'full')}else document.body.classList.toggle('reader')}
+}
+const full=$('#fullscreen');
+full.innerHTML=icon('full');full.onclick=()=>expand(document.documentElement);
+document.addEventListener('fullscreenchange',()=>{full.innerHTML=icon(document.fullscreenElement?'unfull':'full');full.title=document.fullscreenElement?'退出全屏':'进入全屏';full.setAttribute('aria-label',full.title)});
+if(!document.fullscreenEnabled)full.hidden=true;
+function render(){
+ const match=location.hash.match(/^#(pdf|ex)-(measure|data|fit|compare)$/);
+ const method=match?match[1]:'pdf',page=match?match[2]:'measure',pdf=method==='pdf';
+ const num=sections.findIndex(([k])=>k===page);
+ cancelPage.forEach(fn=>fn());cancelPage=[];redraw=null;
+ const heading=[
+ pdf?'原子对分布函数':'扩展 X 射线吸收精细结构',
+ pdf?'从总散射到距离分布':'从吸收谱到近邻壳层',
+ pdf?'拟合两段 Mn–O 距离':'拟合 Mn–O 第一壳层',
+ '两种方法怎样互相验证？'
+ ][num];
+ const sub=[
+ pdf?'固定 X 射线能量，测量不同角度的散射强度，找出原子间的常见距离。':'扫描 Mn K 边附近的入射能量，通过吸收振荡了解 Mn 周围的原子。',
+ pdf?'改变 Q 的测量范围和窗函数，观察两段相近的 Mn–O 距离能否分开。':'扣除平滑背景，提取光电子振荡，再观察傅里叶变换中的峰位偏移。',
+ pdf?'拖动参数，让计算曲线靠近合成数据。先看峰位，再比较宽度和高度。':'从过零点和振幅入手，观察距离、配位数、无序与能量零点如何影响谱线。',
+ '以含锰的钠离子电池正极为例，分辨键长、无序与峰重叠的影响。'
+ ][num];
+ document.title=`${num===3?'PDF 与 EXAFS':(pdf?'PDF':'EXAFS')} · ${sections[num][1]} | 同步辐射课堂`;
+ $('#nav').innerHTML=sections.map(([k,name],i)=>`<a href="#${method}-${k}" ${num===i?'aria-current="page"':''}>${icon(k)}${name}</a>`).join('');
+ const alt=pdf?'ex':'pdf',top=num===3?'':`<div class="choice" role="group" aria-label="切换测试方法"><a href="#pdf-${page}" ${pdf?'aria-current="true"':''}>${icon('pdf')}PDF</a><a href="#ex-${page}" ${!pdf?'aria-current="true"':''}>${icon('ex')}EXAFS</a></div>`;
+ $('#lesson').innerHTML=`<div class="topic"><div><h1>${num<3?`<b>${pdf?'PDF':'EXAFS'}</b><span class="vr"></span>`:''}${heading}</h1><p>${sub}</p></div>${top}</div>
+ <div id="content"></div><footer class="row bottom">
+ <div class="note">所有谱图均为教学模拟。模型与数值用于解释原理，不代表实测材料。</div><div class="inline">
+ ${num===3?`<a class="btn" href="#pdf-measure">PDF 测试原理</a><a class="btn primary" href="#ex-measure">EXAFS 测试原理</a>`:
+ `<a class="btn" href="#${alt}-${page}">${pdf?'EXAFS':'PDF'} ${sections[num][1]}</a><a class="btn primary" href="#${method}-${sections[num+1][0]}">${sections[num+1][1]}${icon('arrow')}</a>`}</div></footer>`;
+ [measure,dataLesson,fitLab,compare][num]($('#content'),pdf);
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',render);render();
+</script>
+</body></html>
